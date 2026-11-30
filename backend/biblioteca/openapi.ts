@@ -85,6 +85,13 @@ export const openapi = {
   ],
 
   paths: {
+    "/api/admin/desempenho": {
+      get: { tags: ["Administração"], summary: "Consultar métricas agregadas do processo e do contêiner", security: sessao,
+        description: "Somente administrador. Contadores de CPU, memória, event loop, cgroup e cache público; valores indisponíveis ficam nulos. Sem segredos, usuários ou chaves do cache. Não reinicia contadores e não altera o banco.",
+        responses: { "200": { description: "Snapshot dos contadores; compare deltas de snapshots do mesmo processo", content: { "application/json": { schema: { type: "object", required: ["coletadoEm", "processo", "container", "leiturasPublicas"], properties: {
+          coletadoEm: { type: "string", format: "date-time" }, processo: { type: "object" }, container: { type: "object" }, leiturasPublicas: { type: "object" },
+        } } } } }, "401": erro("Sessão necessária"), "403": erro("Somente administrador") } },
+    },
     "/api/admin/administradores": {
       get: { tags: ["Administração"], summary: "Listar administradores da equipe", security: sessao, responses: { "200": { description: "Nomes e e-mails dos administradores" }, "401": erro("Sessão necessária"), "403": erro("Somente administrador") } },
       post: { tags: ["Administração"], summary: "Adicionar administrador a partir de conta confirmada sem ONG", security: sessao,

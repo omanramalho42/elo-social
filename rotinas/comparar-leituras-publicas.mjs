@@ -9,8 +9,8 @@ import { setTimeout as aguardar } from "node:timers/promises";
 import { resumirAmostras } from "./apoio/metricas-carga.mjs";
 
 const rotulo = process.argv[2];
-if (process.argv.length !== 3 || !["antes", "depois"].includes(rotulo)) {
-  console.error("Use: node rotinas/comparar-leituras-publicas.mjs antes|depois. Não aceita alvos externos.");
+if (process.argv.length !== 3 || !["antes", "depois", "instrumentado"].includes(rotulo)) {
+  console.error("Use: node rotinas/comparar-leituras-publicas.mjs antes|depois|instrumentado. Não aceita alvos externos.");
   process.exit(1);
 }
 let api;
@@ -119,7 +119,7 @@ try {
     }
   }
   const protegidas = [];
-  for (const caminho of ["/api/auth/me", "/api/painel", "/api/admin/ongs"]) {
+  for (const caminho of ["/api/auth/me", "/api/painel", "/api/admin/ongs", ...(rotulo === "instrumentado" ? ["/api/admin/desempenho"] : [])]) {
     const r = await fetch(origem + caminho, { signal: AbortSignal.any([controlador.signal, AbortSignal.timeout(2000)]) });
     await r.arrayBuffer();
     assert.equal(r.status, 401);
@@ -128,7 +128,7 @@ try {
   assert.equal(chamadasComSessao, 0, "Credenciais do visitante chegaram ao banco simulado.");
   const invalidacoes = [];
   const verificacoesAutorizacao = [];
-  if (rotulo === "depois") {
+  if (rotulo !== "antes") {
     verificandoInvalidacao = true;
     // Sessão sintética aceita apenas pelo simulador em loopback; nunca sai da máquina.
     const codificar = (dado) => Buffer.from(JSON.stringify(dado)).toString("base64url");
@@ -140,6 +140,18 @@ try {
     await restrita.arrayBuffer();
     assert.equal(restrita.status, 403);
     verificacoesAutorizacao.push({ caso: "Gestor não acessa lista administrativa", status: 403 });
+    if (rotulo === "instrumentado") {
+      const metricasGestor = await fetch(origem + "/api/admin/desempenho", { headers: { Cookie: cookie } });
+      await metricasGestor.arrayBuffer(); assert.equal(metricasGestor.status, 403);
+      papel = "admin";
+      const metricasAdmin = await fetch(origem + "/api/admin/desempenho", { headers: { Cookie: cookie } });
+      const snapshot = await metricasAdmin.json();
+      assert.equal(metricasAdmin.status, 200); assert.ok(snapshot.processo.cpuMicros.user >= 0);
+      assert.equal(metricasAdmin.headers.get("cache-control"), "no-store");
+      assert.equal(metricasAdmin.headers.get("x-elosocial-cache"), null);
+      verificacoesAutorizacao.push({ caso: "Métricas restritas à administração e sem cache público", gestor: 403, admin: 200 });
+      papel = "ong";
+    }
     const rejeitada = await fetch(origem + "/api/painel", { method: "PATCH", headers: { Origin: origem, "Content-Type": "application/json" }, body: "{}" });
     await rejeitada.arrayBuffer();
     assert.equal(rejeitada.status, 401);
@@ -182,7 +194,7 @@ try {
       metadeDosClientesComCookieEAuthorizationSinteticos: true, geradorApiBancoNoMesmoComputador: true, producaoMedida: false },
     grupos, chamadasComSessao, protegidas, invalidacoes, verificacoesAutorizacao,
     limite: "Comparação local curta com banco simulado; não comprova usuários ou capacidade de produção. Invalidações exercitam rotas compiladas, não RLS real." };
-  if (rotulo === "depois") {
+  if (rotulo !== "antes") {
     assert.ok(grupos.filter((g) => g.rodada === 1).every((g) => g.consultasBanco === 1));
     assert.ok(grupos.filter((g) => g.rodada === 2).every((g) => g.consultasBanco === 0));
   }

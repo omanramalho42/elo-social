@@ -18,6 +18,7 @@ export class CachePublico {
   private emAndamento = 0;
   private geracao = 0;
   private agora: () => number;
+  private contadores = { hits: 0, compartilhadas: 0, consultas: 0, falhas: 0, sobrecarga: 0, somaConsultasMs: 0, maiorConsultaMs: 0 };
 
   constructor(private configuracao: Configuracao) {
     for (const valor of [configuracao.ttlMs, configuracao.maxEntradas, configuracao.maxBytes, configuracao.maxPendentes])
@@ -33,15 +34,18 @@ export class CachePublico {
         // Atualiza a ordem de uso sem prolongar o prazo de validade.
         this.entradas.set(chave, entrada);
         this.bytes += entrada.bytes;
+        this.contadores.hits++;
         return { corpo: entrada.corpo, estado: "HIT" };
       }
     }
     const pendente = this.pendentes.get(chave);
-    if (pendente) return { corpo: await pendente, estado: "COALESCED" };
-    if (this.emAndamento >= this.configuracao.maxPendentes) throw new LimiteLeiturasPublicas();
+    if (pendente) { this.contadores.compartilhadas++; return { corpo: await pendente, estado: "COALESCED" }; }
+    if (this.emAndamento >= this.configuracao.maxPendentes) { this.contadores.sobrecarga++; throw new LimiteLeiturasPublicas(); }
 
     const geracao = this.geracao;
     this.emAndamento++;
+    this.contadores.consultas++;
+    const inicioConsulta = performance.now();
     const consulta = Promise.resolve().then(carregar);
     this.pendentes.set(chave, consulta);
     try {
@@ -57,7 +61,13 @@ export class CachePublico {
         this.bytes += bytes;
       }
       return { corpo, estado: "MISS" };
+    } catch (erro) {
+      this.contadores.falhas++;
+      throw erro;
     } finally {
+      const duracao = performance.now() - inicioConsulta;
+      this.contadores.somaConsultasMs += duracao;
+      this.contadores.maiorConsultaMs = Math.max(this.contadores.maiorConsultaMs, duracao);
       this.emAndamento--;
       // Uma consulta antiga não pode remover outra criada depois da invalidação.
       if (this.pendentes.get(chave) === consulta) this.pendentes.delete(chave);
@@ -70,6 +80,10 @@ export class CachePublico {
     this.pendentes.clear();
     this.bytes = 0;
     // Consultas antigas continuam contando no limite até terminarem.
+  }
+
+  estatisticas() {
+    return { ...this.contadores, entradas: this.entradas.size, conteudoUTF8Bytes: this.bytes, consultasAtivas: this.emAndamento };
   }
 
   private remover(chave: string) {

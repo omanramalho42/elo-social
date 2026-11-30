@@ -120,3 +120,22 @@ test("poucas amostras sem erro não aprovam uma etapa", async () => {
     assert.equal(r.criteriosAtendidos, false);
   });
 });
+
+test("observabilidade guarda apenas marcadores conhecidos e duração numérica do helper", async () => {
+  await comServidor((_req, res) => {
+    res.setHeader("X-EloSocial-Cache", "HIT");
+    res.setHeader("Server-Timing", "proxy;dur=12, app;dur=0.42");
+    res.end(JSON.stringify(catalogo));
+  }, async (origem) => {
+    const r = await consultar(origem, "/", "catalogo", 7, 1000);
+    assert.equal(r.cache, "HIT"); assert.equal(r.tempoAplicacaoMs, 0.42); assert.equal(r.causa, null);
+  });
+  await comServidor((_req, res) => {
+    res.setHeader("X-EloSocial-Cache", "valor-arbitrario");
+    res.setHeader("Server-Timing", "app;dur=valor-invalido");
+    res.end(JSON.stringify(catalogo));
+  }, async (origem) => {
+    const r = await consultar(origem, "/", "catalogo", 7, 1000);
+    assert.equal(r.cache, "ausente"); assert.equal(r.tempoAplicacaoMs, null);
+  });
+});

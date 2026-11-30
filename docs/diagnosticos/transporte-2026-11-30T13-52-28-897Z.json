@@ -1,0 +1,368 @@
+{
+  "tipo": "diagnostico-transporte-api",
+  "iniciadoEm": "2026-11-30T13:52:28.897Z",
+  "origem": "https://elo-social-api-jpbraga.onrender.com",
+  "lotes": [
+    {
+      "nome": "HTTP1-conexoes-novas-com-compressao",
+      "concorrenciaProgramada": 100,
+      "duracaoMs": 3645,
+      "resumo": {
+        "total": 100,
+        "sucessos": 100,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 27.44,
+        "sucessosPorSegundo": 27.44,
+        "p50Ms": 2313.4,
+        "p95Ms": 3431.83,
+        "p99Ms": 3601.53
+      },
+      "status": {
+        "200": 100
+      },
+      "causas": {
+        "null": 100
+      },
+      "cache": {
+        "HIT": 100
+      },
+      "encoding": {
+        "gzip": 100
+      },
+      "socketsReutilizados": 0,
+      "tempos": {
+        "filaSocketMs": {
+          "total": 100,
+          "sucessos": 100,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 27.44,
+          "sucessosPorSegundo": 27.44,
+          "p50Ms": 19.66,
+          "p95Ms": 35.09,
+          "p99Ms": 38.21
+        },
+        "dnsMs": {
+          "total": 100,
+          "sucessos": 100,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 27.44,
+          "sucessosPorSegundo": 27.44,
+          "p50Ms": 115.08,
+          "p95Ms": 240.81,
+          "p99Ms": 256.57
+        },
+        "tcpMs": {
+          "total": 100,
+          "sucessos": 100,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 27.44,
+          "sucessosPorSegundo": 27.44,
+          "p50Ms": 54.81,
+          "p95Ms": 67.34,
+          "p99Ms": 72.51
+        },
+        "tlsMs": {
+          "total": 100,
+          "sucessos": 100,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 27.44,
+          "sucessosPorSegundo": 27.44,
+          "p50Ms": 59.43,
+          "p95Ms": 74.44,
+          "p99Ms": 76.69
+        },
+        "esperaRespostaMs": {
+          "total": 100,
+          "sucessos": 100,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 27.44,
+          "sucessosPorSegundo": 27.44,
+          "p50Ms": 1969.09,
+          "p95Ms": 3131.16,
+          "p99Ms": 3153.67
+        }
+      }
+    },
+    {
+      "nome": "HTTP1-conexoes-reutilizadas-com-compressao",
+      "concorrenciaProgramada": 100,
+      "duracaoMs": 3204,
+      "resumo": {
+        "total": 100,
+        "sucessos": 100,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 31.21,
+        "sucessosPorSegundo": 31.21,
+        "p50Ms": 1996.68,
+        "p95Ms": 3188.1,
+        "p99Ms": 3196.54
+      },
+      "status": {
+        "200": 100
+      },
+      "causas": {
+        "null": 100
+      },
+      "cache": {
+        "HIT": 85,
+        "COALESCED": 13,
+        "MISS": 2
+      },
+      "encoding": {
+        "gzip": 100
+      },
+      "socketsReutilizados": 100,
+      "tempos": {
+        "filaSocketMs": {
+          "total": 100,
+          "sucessos": 100,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 31.21,
+          "sucessosPorSegundo": 31.21,
+          "p50Ms": 4.57,
+          "p95Ms": 6.62,
+          "p99Ms": 7.04
+        },
+        "dnsMs": {
+          "total": 100,
+          "sucessos": 100,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 31.21,
+          "sucessosPorSegundo": 31.21,
+          "p50Ms": 0,
+          "p95Ms": 0,
+          "p99Ms": 0
+        },
+        "tcpMs": {
+          "total": 100,
+          "sucessos": 100,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 31.21,
+          "sucessosPorSegundo": 31.21,
+          "p50Ms": 0,
+          "p95Ms": 0,
+          "p99Ms": 0
+        },
+        "tlsMs": {
+          "total": 100,
+          "sucessos": 100,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 31.21,
+          "sucessosPorSegundo": 31.21,
+          "p50Ms": 0,
+          "p95Ms": 0,
+          "p99Ms": 0
+        },
+        "esperaRespostaMs": {
+          "total": 100,
+          "sucessos": 100,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 31.21,
+          "sucessosPorSegundo": 31.21,
+          "p50Ms": 1891.92,
+          "p95Ms": 3088.9,
+          "p99Ms": 3189.01
+        }
+      }
+    },
+    {
+      "nome": "HTTP1-reutilizadas-identity",
+      "concorrenciaProgramada": 100,
+      "duracaoMs": 2994,
+      "resumo": {
+        "total": 100,
+        "sucessos": 100,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 33.41,
+        "sucessosPorSegundo": 33.41,
+        "p50Ms": 1384.43,
+        "p95Ms": 2785.33,
+        "p99Ms": 2985.32
+      },
+      "status": {
+        "200": 100
+      },
+      "causas": {
+        "null": 100
+      },
+      "cache": {
+        "HIT": 100
+      },
+      "encoding": {
+        "identity": 100
+      },
+      "socketsReutilizados": 100,
+      "tempos": {
+        "filaSocketMs": {
+          "total": 100,
+          "sucessos": 100,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 33.41,
+          "sucessosPorSegundo": 33.41,
+          "p50Ms": 6.89,
+          "p95Ms": 9.63,
+          "p99Ms": 10.36
+        },
+        "dnsMs": {
+          "total": 100,
+          "sucessos": 100,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 33.41,
+          "sucessosPorSegundo": 33.41,
+          "p50Ms": 0,
+          "p95Ms": 0,
+          "p99Ms": 0
+        },
+        "tcpMs": {
+          "total": 100,
+          "sucessos": 100,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 33.41,
+          "sucessosPorSegundo": 33.41,
+          "p50Ms": 0,
+          "p95Ms": 0,
+          "p99Ms": 0
+        },
+        "tlsMs": {
+          "total": 100,
+          "sucessos": 100,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 33.41,
+          "sucessosPorSegundo": 33.41,
+          "p50Ms": 0,
+          "p95Ms": 0,
+          "p99Ms": 0
+        },
+        "esperaRespostaMs": {
+          "total": 100,
+          "sucessos": 100,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 33.41,
+          "sucessosPorSegundo": 33.41,
+          "p50Ms": 1277.7,
+          "p95Ms": 2380.81,
+          "p99Ms": 2973.49
+        }
+      }
+    },
+    {
+      "nome": "HTTP2-sessao-estabelecida-com-compressao",
+      "concorrenciaProgramada": 100,
+      "duracaoMs": 2791,
+      "resumo": {
+        "total": 100,
+        "sucessos": 100,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 35.83,
+        "sucessosPorSegundo": 35.83,
+        "p50Ms": 1561.69,
+        "p95Ms": 2756.89,
+        "p99Ms": 2779.18
+      },
+      "status": {
+        "200": 100
+      },
+      "causas": {
+        "null": 100
+      },
+      "cache": {
+        "HIT": 90,
+        "COALESCED": 8,
+        "MISS": 2
+      },
+      "encoding": {
+        "gzip": 100
+      },
+      "socketsReutilizados": 0,
+      "tempos": {
+        "filaSocketMs": {
+          "total": 0,
+          "sucessos": 0,
+          "erros": 0,
+          "taxaErro": null,
+          "requisicoesPorSegundo": 0,
+          "sucessosPorSegundo": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        "dnsMs": {
+          "total": 0,
+          "sucessos": 0,
+          "erros": 0,
+          "taxaErro": null,
+          "requisicoesPorSegundo": 0,
+          "sucessosPorSegundo": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        "tcpMs": {
+          "total": 0,
+          "sucessos": 0,
+          "erros": 0,
+          "taxaErro": null,
+          "requisicoesPorSegundo": 0,
+          "sucessosPorSegundo": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        "tlsMs": {
+          "total": 0,
+          "sucessos": 0,
+          "erros": 0,
+          "taxaErro": null,
+          "requisicoesPorSegundo": 0,
+          "sucessosPorSegundo": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        "esperaRespostaMs": {
+          "total": 0,
+          "sucessos": 0,
+          "erros": 0,
+          "taxaErro": null,
+          "requisicoesPorSegundo": 0,
+          "sucessosPorSegundo": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null
+        }
+      }
+    }
+  ],
+  "metodologia": "Lotes finitos de 100 GETs, sem repetição automática. HTTP/1.1: primeira rajada em conexões novas, segunda reutilizando o pool, terceira sem compressão. HTTP/2: uma sessão TLS estabelecida antes da rajada. Não equivalem a usuários ou teste sustentado.",
+  "falhas": [],
+  "gerador": {
+    "atrasoP95Ms": 32.06,
+    "rssMiB": 72
+  },
+  "limiteChamadasCarga": 400,
+  "meta50000Validada": false,
+  "http2": {
+    "protocolo": "h2",
+    "limiteStreamsRemoto": 100
+  },
+  "concluidoEm": "2026-11-30T13:53:10.954Z"
+}

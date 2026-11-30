@@ -141,6 +141,8 @@ O comando separado `npm.cmd run testar:carga:publicada -- --executar` envia **co
 
 Catálogo e perfil público usam cache de cinco segundos no processo da API e compartilham consultas idênticas em andamento, com cliente Supabase anônimo e limites de memória/concorrência. Alterações pela API invalidam esse cache no mesmo processo; alterações diretas no banco ou em outra réplica dependem da expiração. Sessões, painéis e saúde não entram nesse cache, e o cache HTTP permanece desativado. Comparação antes/depois, limites e verificações estão em [docs/DESEMPENHO-LEITURAS-PUBLICAS.md](docs/DESEMPENHO-LEITURAS-PUBLICAS.md).
 
+Administradores podem consultar `GET /api/admin/desempenho` para métricas agregadas de CPU, memória, event loop, cgroup e cache, sem segredos ou dados de usuários. O diagnóstico correlacionado usa essa rota protegida e os tempos `Server-Timing` das leituras públicas; metodologia e limites estão em [docs/DIAGNOSTICO-CAPACIDADE-2026-11-30.md](docs/DIAGNOSTICO-CAPACIDADE-2026-11-30.md).
+
 ## Regras dos cadastros
 
 - **CNPJ da ONG:** obrigatório, com 14 dígitos e dígitos verificadores válidos. A tela insere pontos, barra e hífen enquanto a pessoa digita; o servidor guarda somente os números. Um CNPJ já cadastrado é recusado.

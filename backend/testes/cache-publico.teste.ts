@@ -103,3 +103,17 @@ test("configuração inválida não cria cache sem limites", () => {
     for (const valor of [0, -1, Infinity, NaN]) assert.throws(() => configurar({ [parametro]: valor }));
   }
 });
+
+test("estatísticas são agregadas, preservadas na invalidação e não expõem chaves", async () => {
+  const cache = configurar();
+  await cache.obter("nao-publicar-chave", async () => "{}");
+  await cache.obter("nao-publicar-chave", async () => "errado");
+  assert.equal(cache.estatisticas().consultas, 1);
+  assert.equal(cache.estatisticas().hits, 1);
+  assert.equal(cache.estatisticas().consultasAtivas, 0);
+  assert.ok(!JSON.stringify(cache.estatisticas()).includes("nao-publicar-chave"));
+  cache.invalidar();
+  assert.equal(cache.estatisticas().entradas, 0);
+  assert.equal(cache.estatisticas().conteudoUTF8Bytes, 0);
+  assert.equal(cache.estatisticas().hits, 1);
+});

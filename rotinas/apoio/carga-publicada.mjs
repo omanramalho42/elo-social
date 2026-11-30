@@ -20,6 +20,8 @@ export async function consultar(origem, caminho, tipo, perfilId, timeoutMs, sign
   let status = null;
   let causa = null;
   let dados;
+  let cache = "ausente";
+  let tempoAplicacaoMs = null;
   try {
     const resposta = await fetch(origem + caminho, {
       method: "GET", redirect: "error",
@@ -27,6 +29,10 @@ export async function consultar(origem, caminho, tipo, perfilId, timeoutMs, sign
       signal: signal ? AbortSignal.any([signal, prazo]) : prazo,
     });
     status = resposta.status;
+    const marcador = resposta.headers.get("x-elosocial-cache");
+    if (["HIT", "MISS", "COALESCED"].includes(marcador)) cache = marcador;
+    const tempo = resposta.headers.get("server-timing")?.match(/(?:^|,)\s*app;dur=(\d+(?:\.\d+)?)/)?.[1];
+    if (tempo !== undefined && Number.isFinite(Number(tempo))) tempoAplicacaoMs = Number(tempo);
     const corpo = await resposta.text();
     if (status !== 200) causa = "http";
     else {
@@ -36,7 +42,7 @@ export async function consultar(origem, caminho, tipo, perfilId, timeoutMs, sign
   } catch {
     causa = signal?.aborted ? "interrupcao" : prazo.aborted ? "timeout" : "transporte";
   }
-  return { amostra: { ms: performance.now() - inicio, sucesso: causa === null }, status, causa, dados };
+  return { amostra: { ms: performance.now() - inicio, sucesso: causa === null }, status, causa, dados, cache, tempoAplicacaoMs };
 }
 
 export async function medirEtapa({ origem, perfilId, concorrencia, duracaoMs = 30000,
@@ -56,6 +62,9 @@ export async function medirEtapa({ origem, perfilId, concorrencia, duracaoMs = 3
   const porRota = new Map(rotas.map((r) => [r.caminho, []]));
   const statusHttp = {};
   const causas = {};
+  const cache = {};
+  const trechoAplicacao = [];
+  const foraDoTrecho = [];
   const pausas = new AbortController();
   const atraso = monitorEventLoopDelay({ resolution: 20 });
   let encerramento = null;
@@ -87,6 +96,11 @@ export async function medirEtapa({ origem, perfilId, concorrencia, duracaoMs = 3
       const resultado = await consultar(origem, rota.caminho, rota.tipo, perfilId, timeoutMs, signal);
       emVoo--;
       amostras.push(resultado.amostra);
+      cache[resultado.cache] = (cache[resultado.cache] || 0) + 1;
+      if (resultado.tempoAplicacaoMs !== null) {
+        trechoAplicacao.push({ ms: resultado.tempoAplicacaoMs, sucesso: resultado.amostra.sucesso });
+        foraDoTrecho.push({ ms: Math.max(0, resultado.amostra.ms - resultado.tempoAplicacaoMs), sucesso: resultado.amostra.sucesso });
+      }
       porRota.get(rota.caminho).push(resultado.amostra);
       if (resultado.status !== null) statusHttp[resultado.status] = (statusHttp[resultado.status] || 0) + 1;
       if (resultado.causa) {
@@ -114,7 +128,9 @@ export async function medirEtapa({ origem, perfilId, concorrencia, duracaoMs = 3
     return {
       clientesHttpProgramados: concorrencia, picoRequisicoesEmVoo: picoEmVoo,
       janelaProgramadaMs: duracaoMs, duracaoComDrenagemMs: Math.round(duracaoTotalMs),
-      resumo, statusHttp, causas,
+      resumo, statusHttp, causas, cache,
+      tempos: { trechoAplicacao: resumirAmostras(trechoAplicacao, duracaoTotalMs),
+        foraDoTrechoMedido: resumirAmostras(foraDoTrecho, duracaoTotalMs) },
       rotas: [...porRota].map(([caminho, registros]) => ({ caminho, ...resumirAmostras(registros, duracaoTotalMs) })),
       gerador: { memoriaLivreMinimaMiB: Math.floor(memoriaLivreMinima / 1024 ** 2),
         rssMaximoMiB: Math.ceil(rssMaximo / 1024 ** 2), atrasoP95Ms: Math.round(atraso.percentile(95) / 1e4) / 100 },

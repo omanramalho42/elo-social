@@ -11,6 +11,7 @@ test("respostas do cache são independentes e nunca recebem cache HTTP ou cookie
   for (const r of [primeira, segunda]) {
     assert.equal(r.headers.get("cache-control"), "no-store");
     assert.equal(r.headers.get("set-cookie"), null);
+    assert.match(r.headers.get("server-timing") || "", /^app;dur=\d+\.\d{2}$/);
     assert.deepEqual(await r.json(), { nome: "Público" });
   }
   assert.equal(primeira.headers.get("x-elosocial-cache"), "MISS");

@@ -1,0 +1,384 @@
+{
+  "schema": 1,
+  "tipo": "api-publicada-parcial",
+  "iniciadoEm": "2026-11-30T12:46:20.977Z",
+  "commitBase": "5ed63566751cb0c3735eb510d1673d5b818fc0e0",
+  "origem": "https://elo-social-api-jpbraga.onrender.com",
+  "metaPessoasSimultaneas": 50000,
+  "metaValidada": false,
+  "siteCompletoTestado": false,
+  "impedimentoSiteCompleto": "Liberação prévia/elegibilidade para carga na Vercel não comprovadas; nenhum ensaio de carga foi dirigido ao frontend.",
+  "ambienteGerador": {
+    "node": "v22.23.5",
+    "processadoresLogicos": 16,
+    "memoriaTotalGiB": 16
+  },
+  "metodologia": {
+    "modelo": "Clientes HTTP em laço fechado; uma chamada em voo por cliente; pausa de 1 segundo após cada resposta. Não são pessoas nem sessões autenticadas.",
+    "trafego": "Dois GETs de catálogo para cada GET de perfil; nenhuma leitura/escrita autenticada ou recurso externo do mapa.",
+    "janelaPorEtapaMs": 30000,
+    "timeoutMs": 5000,
+    "pausaMs": 1000,
+    "niveisProgramados": [
+      1,
+      5,
+      10,
+      25,
+      50,
+      100,
+      250,
+      500,
+      1000,
+      2500,
+      5000,
+      10000,
+      25000,
+      50000
+    ],
+    "limiteChamadas": 100000,
+    "limiteTempoMs": 600000,
+    "parada": "Primeiro erro; P95 > 2 s com ao menos 20 amostras; atraso P95 do gerador > 100 ms; memória livre < 1 GiB; orçamento; interrupção.",
+    "latencia": "Do início da chamada à leitura e validação do corpo, incluindo falhas. Vazão inclui drenagem.",
+    "somenteLeitura": true,
+    "geradorDistribuido": false
+  },
+  "limitacoes": [
+    "A API e o banco reais são consultados, mas o caminho Vercel não é submetido a carga.",
+    "Não mede navegador, renderização, login, criação de contas, sessão autenticada, escrita ou entrega de e-mails.",
+    "Clientes programados não equivalem a requisições simultâneas: o pico efetivo em voo é registrado por etapa.",
+    "Trinta segundos não comprovam estabilidade prolongada. Não houve telemetria de CPU/RAM do servidor ou consultas do banco.",
+    "Sem esses dados, erros/latência não identificam isoladamente o gargalo da API, rede, gerador ou banco.",
+    "Etapas não executadas não têm medições. Ausência de falhas em uma amostra não promete zero erros futuros."
+  ],
+  "aquecimento": [
+    {
+      "caminho": "/api/saude",
+      "status": 200,
+      "ms": 523.15,
+      "sucesso": true,
+      "causa": null
+    },
+    {
+      "caminho": "/api/ongs?limite=100",
+      "status": 200,
+      "ms": 340.24,
+      "sucesso": true,
+      "causa": null
+    },
+    {
+      "caminho": "/api/ongs/41",
+      "status": 200,
+      "ms": 308.83,
+      "sucesso": true,
+      "causa": null
+    }
+  ],
+  "etapas": [
+    {
+      "clientesHttpProgramados": 1,
+      "picoRequisicoesEmVoo": 1,
+      "janelaProgramadaMs": 30000,
+      "duracaoComDrenagemMs": 30003,
+      "resumo": {
+        "total": 23,
+        "sucessos": 23,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 0.77,
+        "sucessosPorSegundo": 0.77,
+        "p50Ms": 310,
+        "p95Ms": 401.62,
+        "p99Ms": 725.84
+      },
+      "statusHttp": {
+        "200": 23
+      },
+      "causas": {},
+      "rotas": [
+        {
+          "caminho": "/api/ongs?limite=100",
+          "total": 15,
+          "sucessos": 15,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 0.5,
+          "sucessosPorSegundo": 0.5,
+          "p50Ms": 310.48,
+          "p95Ms": 725.84,
+          "p99Ms": 725.84
+        },
+        {
+          "caminho": "/api/ongs/41",
+          "total": 8,
+          "sucessos": 8,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 0.27,
+          "sucessosPorSegundo": 0.27,
+          "p50Ms": 302.89,
+          "p95Ms": 401.62,
+          "p99Ms": 401.62
+        }
+      ],
+      "gerador": {
+        "memoriaLivreMinimaMiB": 8063,
+        "rssMaximoMiB": 53,
+        "atrasoP95Ms": 32.13
+      },
+      "encerramento": "janela-concluida",
+      "criteriosAtendidos": true
+    },
+    {
+      "clientesHttpProgramados": 5,
+      "picoRequisicoesEmVoo": 5,
+      "janelaProgramadaMs": 30000,
+      "duracaoComDrenagemMs": 30170,
+      "resumo": {
+        "total": 112,
+        "sucessos": 112,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 3.71,
+        "sucessosPorSegundo": 3.71,
+        "p50Ms": 309.66,
+        "p95Ms": 761.69,
+        "p99Ms": 936.01
+      },
+      "statusHttp": {
+        "200": 112
+      },
+      "causas": {},
+      "rotas": [
+        {
+          "caminho": "/api/ongs?limite=100",
+          "total": 75,
+          "sucessos": 75,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 2.49,
+          "sucessosPorSegundo": 2.49,
+          "p50Ms": 306.11,
+          "p95Ms": 816.92,
+          "p99Ms": 1002.76
+        },
+        {
+          "caminho": "/api/ongs/41",
+          "total": 37,
+          "sucessos": 37,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 1.23,
+          "sucessosPorSegundo": 1.23,
+          "p50Ms": 312.29,
+          "p95Ms": 731.31,
+          "p99Ms": 786.63
+        }
+      ],
+      "gerador": {
+        "memoriaLivreMinimaMiB": 8146,
+        "rssMaximoMiB": 60,
+        "atrasoP95Ms": 32.19
+      },
+      "encerramento": "janela-concluida",
+      "criteriosAtendidos": true
+    },
+    {
+      "clientesHttpProgramados": 10,
+      "picoRequisicoesEmVoo": 10,
+      "janelaProgramadaMs": 30000,
+      "duracaoComDrenagemMs": 30213,
+      "resumo": {
+        "total": 225,
+        "sucessos": 225,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 7.45,
+        "sucessosPorSegundo": 7.45,
+        "p50Ms": 292.28,
+        "p95Ms": 686.49,
+        "p99Ms": 744.14
+      },
+      "statusHttp": {
+        "200": 225
+      },
+      "causas": {},
+      "rotas": [
+        {
+          "caminho": "/api/ongs?limite=100",
+          "total": 150,
+          "sucessos": 150,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 4.96,
+          "sucessosPorSegundo": 4.96,
+          "p50Ms": 290.9,
+          "p95Ms": 686.18,
+          "p99Ms": 720.47
+        },
+        {
+          "caminho": "/api/ongs/41",
+          "total": 75,
+          "sucessos": 75,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 2.48,
+          "sucessosPorSegundo": 2.48,
+          "p50Ms": 293.64,
+          "p95Ms": 692.5,
+          "p99Ms": 807.15
+        }
+      ],
+      "gerador": {
+        "memoriaLivreMinimaMiB": 8369,
+        "rssMaximoMiB": 63,
+        "atrasoP95Ms": 32.67
+      },
+      "encerramento": "janela-concluida",
+      "criteriosAtendidos": true
+    },
+    {
+      "clientesHttpProgramados": 25,
+      "picoRequisicoesEmVoo": 25,
+      "janelaProgramadaMs": 30000,
+      "duracaoComDrenagemMs": 30408,
+      "resumo": {
+        "total": 494,
+        "sucessos": 494,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 16.25,
+        "sucessosPorSegundo": 16.25,
+        "p50Ms": 477.5,
+        "p95Ms": 1099.32,
+        "p99Ms": 1285.17
+      },
+      "statusHttp": {
+        "200": 494
+      },
+      "causas": {},
+      "rotas": [
+        {
+          "caminho": "/api/ongs?limite=100",
+          "total": 329,
+          "sucessos": 329,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 10.82,
+          "sucessosPorSegundo": 10.82,
+          "p50Ms": 485.62,
+          "p95Ms": 1096.09,
+          "p99Ms": 1281.73
+        },
+        {
+          "caminho": "/api/ongs/41",
+          "total": 165,
+          "sucessos": 165,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 5.43,
+          "sucessosPorSegundo": 5.43,
+          "p50Ms": 457.35,
+          "p95Ms": 1099.32,
+          "p99Ms": 1291.19
+        }
+      ],
+      "gerador": {
+        "memoriaLivreMinimaMiB": 8355,
+        "rssMaximoMiB": 78,
+        "atrasoP95Ms": 32.51
+      },
+      "encerramento": "janela-concluida",
+      "criteriosAtendidos": true
+    },
+    {
+      "clientesHttpProgramados": 50,
+      "picoRequisicoesEmVoo": 50,
+      "janelaProgramadaMs": 30000,
+      "duracaoComDrenagemMs": 2688,
+      "resumo": {
+        "total": 50,
+        "sucessos": 48,
+        "erros": 2,
+        "taxaErro": 0.04,
+        "requisicoesPorSegundo": 18.6,
+        "sucessosPorSegundo": 17.86,
+        "p50Ms": 1763.58,
+        "p95Ms": 2579.6,
+        "p99Ms": 2662.13
+      },
+      "statusHttp": {
+        "200": 48,
+        "502": 2
+      },
+      "causas": {
+        "http": 2
+      },
+      "rotas": [
+        {
+          "caminho": "/api/ongs?limite=100",
+          "total": 34,
+          "sucessos": 34,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 12.65,
+          "sucessosPorSegundo": 12.65,
+          "p50Ms": 1761.58,
+          "p95Ms": 2574.76,
+          "p99Ms": 2581.95
+        },
+        {
+          "caminho": "/api/ongs/41",
+          "total": 16,
+          "sucessos": 14,
+          "erros": 2,
+          "taxaErro": 0.125,
+          "requisicoesPorSegundo": 5.95,
+          "sucessosPorSegundo": 5.21,
+          "p50Ms": 1872.16,
+          "p95Ms": 2662.13,
+          "p99Ms": 2662.13
+        }
+      ],
+      "gerador": {
+        "memoriaLivreMinimaMiB": 8329,
+        "rssMaximoMiB": 87,
+        "atrasoP95Ms": 32.18
+      },
+      "encerramento": "primeiro-erro",
+      "criteriosAtendidos": false
+    }
+  ],
+  "recuperacao": [
+    {
+      "caminho": "/api/saude",
+      "status": 200,
+      "ms": 409.47,
+      "sucesso": true,
+      "causa": null
+    },
+    {
+      "caminho": "/api/ongs?limite=100",
+      "status": 200,
+      "ms": 472.76,
+      "sucesso": true,
+      "causa": null
+    }
+  ],
+  "encerramento": "primeiro-erro",
+  "catalogoPublicoAntes": 4,
+  "catalogoPublicoDepois": 4,
+  "concluidoEm": "2026-11-30T12:48:37.537Z",
+  "duracaoTotalMs": 136560,
+  "chamadasDuranteCarga": 904,
+  "niveisNaoExecutados": [
+    100,
+    250,
+    500,
+    1000,
+    2500,
+    5000,
+    10000,
+    25000,
+    50000
+  ]
+}

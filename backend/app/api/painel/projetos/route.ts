@@ -1,4 +1,5 @@
 import { exigirGestorAprovado, exigirUsuario } from "@/biblioteca/autenticacao";
+import { invalidarLeiturasPublicas } from "@/biblioteca/cache-publico";
 import { ErroApi, lerJson, ok, rota } from "@/biblioteca/http";
 import { projetoSchema } from "@/biblioteca/validacoes";
 
@@ -36,6 +37,7 @@ export const POST = rota(async (requisicao) => {
       throw new ErroApi(422, "Limite de 30 projetos atingido.");
     throw erro;
   }
+  invalidarLeiturasPublicas();
   return ok(dados, 201);
 });
 

@@ -1,4 +1,5 @@
 import { exigirGestorAprovado } from "@/biblioteca/autenticacao";
+import { invalidarLeiturasPublicas } from "@/biblioteca/cache-publico";
 import { ErroApi, lerJson, ok, rota } from "@/biblioteca/http";
 import { idSchema, projetoSchema } from "@/biblioteca/validacoes";
 
@@ -16,6 +17,7 @@ export const DELETE = rota(
       .select("id");
     if (erro) throw erro;
     if (!dados?.length) throw new ErroApi(404, "Projeto não encontrado.");
+    invalidarLeiturasPublicas();
     return ok({ mensagem: "Projeto removido." });
   },
 );
@@ -35,6 +37,7 @@ export const PATCH = rota(
       .select("id, nome, descricao");
     if (erro) throw erro;
     if (!data?.length) throw new ErroApi(404, "Projeto não encontrado.");
+    invalidarLeiturasPublicas();
     return ok(data[0]);
   },
 );

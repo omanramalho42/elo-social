@@ -1,0 +1,188 @@
+{
+  "tipo": "comparacao-local-isolada",
+  "rotulo": "depois",
+  "geradoEm": "2026-11-30T13:14:25.794Z",
+  "node": "v22.23.5",
+  "metodologia": {
+    "clientesPorGrupo": 50,
+    "chamadas": 200,
+    "registrosSinteticos": 100,
+    "atrasoBancoMs": 25,
+    "metadeDosClientesComCookieEAuthorizationSinteticos": true,
+    "geradorApiBancoNoMesmoComputador": true,
+    "producaoMedida": false
+  },
+  "grupos": [
+    {
+      "caminho": "/api/ongs?limite=100",
+      "rodada": 1,
+      "concorrencia": 50,
+      "duracaoMs": 169,
+      "resumo": {
+        "total": 50,
+        "sucessos": 50,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 296.36,
+        "sucessosPorSegundo": 296.36,
+        "p50Ms": 160.43,
+        "p95Ms": 161.99,
+        "p99Ms": 162.28
+      },
+      "consultasBanco": 1,
+      "cache": {
+        "MISS": 1,
+        "COALESCED": 49
+      }
+    },
+    {
+      "caminho": "/api/ongs?limite=100",
+      "rodada": 2,
+      "concorrencia": 50,
+      "duracaoMs": 86,
+      "resumo": {
+        "total": 50,
+        "sucessos": 50,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 581.85,
+        "sucessosPorSegundo": 581.85,
+        "p50Ms": 76.15,
+        "p95Ms": 77.69,
+        "p99Ms": 77.83
+      },
+      "consultasBanco": 0,
+      "cache": {
+        "HIT": 50
+      }
+    },
+    {
+      "caminho": "/api/ongs/1",
+      "rodada": 1,
+      "concorrencia": 50,
+      "duracaoMs": 73,
+      "resumo": {
+        "total": 50,
+        "sucessos": 50,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 687.75,
+        "sucessosPorSegundo": 687.75,
+        "p50Ms": 66.3,
+        "p95Ms": 68.43,
+        "p99Ms": 69.07
+      },
+      "consultasBanco": 1,
+      "cache": {
+        "MISS": 1,
+        "COALESCED": 49
+      }
+    },
+    {
+      "caminho": "/api/ongs/1",
+      "rodada": 2,
+      "concorrencia": 50,
+      "duracaoMs": 57,
+      "resumo": {
+        "total": 50,
+        "sucessos": 50,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 877.91,
+        "sucessosPorSegundo": 877.91,
+        "p50Ms": 53.39,
+        "p95Ms": 53.59,
+        "p99Ms": 53.71
+      },
+      "consultasBanco": 0,
+      "cache": {
+        "HIT": 50
+      }
+    }
+  ],
+  "chamadasComSessao": 0,
+  "protegidas": [
+    {
+      "caminho": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "caminho": "/api/painel",
+      "status": 401
+    },
+    {
+      "caminho": "/api/admin/ongs",
+      "status": 401
+    }
+  ],
+  "invalidacoes": [
+    {
+      "method": "POST",
+      "caminho": "/api/painel/projetos",
+      "status": 201,
+      "catalogoApos": "MISS",
+      "perfilApos": 200,
+      "falhaDeLimpezaDaContaSimulada": false
+    },
+    {
+      "method": "PATCH",
+      "caminho": "/api/painel/projetos/1",
+      "status": 200,
+      "catalogoApos": "MISS",
+      "perfilApos": 200,
+      "falhaDeLimpezaDaContaSimulada": false
+    },
+    {
+      "method": "DELETE",
+      "caminho": "/api/painel/projetos/1",
+      "status": 200,
+      "catalogoApos": "MISS",
+      "perfilApos": 200,
+      "falhaDeLimpezaDaContaSimulada": false
+    },
+    {
+      "method": "PATCH",
+      "caminho": "/api/painel",
+      "status": 200,
+      "catalogoApos": "MISS",
+      "perfilApos": 200,
+      "falhaDeLimpezaDaContaSimulada": false
+    },
+    {
+      "method": "PATCH",
+      "caminho": "/api/admin/ongs/1",
+      "status": 200,
+      "catalogoApos": "MISS",
+      "perfilApos": 200,
+      "falhaDeLimpezaDaContaSimulada": false
+    },
+    {
+      "method": "DELETE",
+      "caminho": "/api/painel",
+      "status": 503,
+      "catalogoApos": "MISS",
+      "perfilApos": 404,
+      "falhaDeLimpezaDaContaSimulada": true
+    },
+    {
+      "method": "DELETE",
+      "caminho": "/api/admin/ongs/1",
+      "status": 503,
+      "catalogoApos": "MISS",
+      "perfilApos": 404,
+      "falhaDeLimpezaDaContaSimulada": true
+    }
+  ],
+  "verificacoesAutorizacao": [
+    {
+      "caso": "Gestor não acessa lista administrativa",
+      "status": 403
+    },
+    {
+      "caso": "Escrita sem sessão não invalida cache público",
+      "status": 401,
+      "cacheApos": "HIT"
+    }
+  ],
+  "limite": "Comparação local curta com banco simulado; não comprova usuários ou capacidade de produção. Invalidações exercitam rotas compiladas, não RLS real."
+}

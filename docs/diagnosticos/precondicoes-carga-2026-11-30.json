@@ -1,0 +1,35 @@
+{
+  "dataReferencia": "2026-11-30",
+  "tipo": "pre-condicoes-e-consultas-isoladas-sem-carga",
+  "vercel": {
+    "origem": "https://elo-social-web-jpbraga.vercel.app",
+    "planoConsultado": "hobby",
+    "fontePlano": "Vercel CLI 66.6.0, teams ls --json; correspondência com orgId de frontend/.vercel/project.json",
+    "cargaExecutada": false,
+    "liberacaoPreviaComprovada": false,
+    "politicaConsultada": "https://vercel.com/kb/guide/what-s-vercel-s-policy-regarding-load-testing-deployments"
+  },
+  "renderConferidoNoPainel": {
+    "planoInstancia": "Free",
+    "memoriaLimiteMB": 512,
+    "cpuLimite": 0.15,
+    "commitPublicado": "5ed63566751cb0c3735eb510d1673d5b818fc0e0",
+    "deploy": "dep-dc2ar5rrjlhs73f3s3dg",
+    "metricasCPUeMemoriaHistoricasAcessiveis": false,
+    "motivo": "Painel exige compute pago para visualizar métricas de CPU/memória.",
+    "logs": "Application logs, Last hour: inicializações em 08:54:49 e 09:42:19; nenhuma mensagem de erro ou reinicialização na janela 09:46:20–09:48:37 do ensaio.",
+    "eventos": "Último deploy Live em 23/11/2026; nenhum evento de falha do ensaio visível na lista consultada.",
+    "causa502Comprovada": false
+  },
+  "consultasSequenciais": [
+    { "origem": "frontend", "caminho": "/", "status": 200, "ms": 922, "cache": "HIT" },
+    { "origem": "frontend", "caminho": "/api/saude", "status": 200, "ms": 30455, "servidorOrigem": "Render", "contratoValido": true },
+    { "origem": "render", "caminho": "/api/saude", "status": 200, "ms": 477, "contratoValido": true },
+    { "origem": "frontend", "caminho": "/api/ongs?limite=100", "status": 200, "ms": 960, "servidorOrigem": "Render", "ongsPublicadas": 4 }
+  ],
+  "limites": [
+    "Consultas isoladas de disponibilidade, não medição de capacidade do frontend.",
+    "O primeiro tempo de 30,455 segundos pode ser compatível com inicialização do Render Free, mas a causa não foi comprovada por telemetria.",
+    "Nenhum corpo de resposta, cookie, chave ou credencial foi guardado."
+  ]
+}

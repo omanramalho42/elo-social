@@ -1,4 +1,5 @@
 import { exigirAdministrador } from "@/biblioteca/autenticacao";
+import { invalidarLeiturasPublicas } from "@/biblioteca/cache-publico";
 import { ErroApi, lerJson, ok, rota } from "@/biblioteca/http";
 import { supabaseAdministrador } from "@/biblioteca/supabase/administrador";
 import {
@@ -34,6 +35,7 @@ export const PATCH = rota(
       .maybeSingle();
     if (erro) throw erro;
     if (!data) throw new ErroApi(404, "ONG não encontrada.");
+    invalidarLeiturasPublicas();
     return ok(data);
   },
 );
@@ -53,6 +55,7 @@ export const DELETE = rota(
       .select("id, owner_id");
     if (erro) throw erro;
     if (!dados?.length) throw new ErroApi(404, "ONG não encontrada.");
+    invalidarLeiturasPublicas();
 
     if (dados[0].owner_id) {
       const { error: erroConta } = await supabaseAdministrador().auth.admin.deleteUser(dados[0].owner_id);

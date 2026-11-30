@@ -1,4 +1,5 @@
 import { exigirGestorAprovado, exigirUsuario } from "@/biblioteca/autenticacao";
+import { invalidarLeiturasPublicas } from "@/biblioteca/cache-publico";
 import { ErroApi, lerJson, ok, rota } from "@/biblioteca/http";
 import { supabaseAdministrador } from "@/biblioteca/supabase/administrador";
 import { confirmarExclusaoSchema, painelSchema } from "@/biblioteca/validacoes";
@@ -33,6 +34,7 @@ export const PATCH = rota(async (requisicao) => {
     .maybeSingle();
   if (erro) throw erro;
   if (!data) throw new ErroApi(404, "Nenhuma ONG vinculada a esta conta.");
+  invalidarLeiturasPublicas();
   return ok(data);
 });
 
@@ -49,6 +51,7 @@ export const DELETE = rota(async (requisicao) => {
   if (erro) throw erro;
   if (!dados?.length)
     throw new ErroApi(404, "Nenhuma ONG vinculada a esta conta.");
+  invalidarLeiturasPublicas();
 
   const { error: erroConta } = await supabaseAdministrador().auth.admin.deleteUser(usuario.id);
   if (erroConta)

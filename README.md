@@ -137,6 +137,10 @@ O diagnóstico detalhado usa `GET /api/saude/detalhes`, sem autenticação, com 
 
 O teste `npm.cmd run testar:carga`, executado após compilar o backend, inicia API e simulador de banco somente em loopback, sem credenciais reais e sem alvos externos. Salva agregados em `frontend/publico/diagnosticos/carga.json`. O ensaio não mede a capacidade de produção nem comprova milhões de usuários; condições e resultados estão em [docs/TESTE-DE-CARGA.md](docs/TESTE-DE-CARGA.md). A aba apenas consulta esse relatório, sem disparar carga no site.
 
+O comando separado `npm.cmd run testar:carga:publicada -- --executar` envia **consultas reais** de leitura à API própria no Render e ao Supabase. Não lê credenciais locais, não aceita outro destino e interrompe a escalada no primeiro erro ou degradação. A execução precisa ser intencional: sem `--executar`, não envia tráfego. Os agregados ficam em `docs/diagnosticos/`, sem substituir o ensaio local exibido na interface. O frontend Vercel não recebe carga: sua política exige liberação prévia, não comprovada na conta Hobby atual. Resultados e limitações estão em [docs/TESTE-DE-CARGA-PUBLICADA-2026-11-30.md](docs/TESTE-DE-CARGA-PUBLICADA-2026-11-30.md). Nenhum resultado parcial aprova 50.000 pessoas simultâneas.
+
+Catálogo e perfil público usam cache de cinco segundos no processo da API e compartilham consultas idênticas em andamento, com cliente Supabase anônimo e limites de memória/concorrência. Alterações pela API invalidam esse cache no mesmo processo; alterações diretas no banco ou em outra réplica dependem da expiração. Sessões, painéis e saúde não entram nesse cache, e o cache HTTP permanece desativado. Comparação antes/depois, limites e verificações estão em [docs/DESEMPENHO-LEITURAS-PUBLICAS.md](docs/DESEMPENHO-LEITURAS-PUBLICAS.md).
+
 ## Regras dos cadastros
 
 - **CNPJ da ONG:** obrigatório, com 14 dígitos e dígitos verificadores válidos. A tela insere pontos, barra e hífen enquanto a pessoa digita; o servidor guarda somente os números. Um CNPJ já cadastrado é recusado.

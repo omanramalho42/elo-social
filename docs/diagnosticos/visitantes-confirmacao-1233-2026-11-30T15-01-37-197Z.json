@@ -1,0 +1,109 @@
+{
+  "tipo": "visitantes-virtuais-api-publica",
+  "inicio": "2026-11-30T15:01:37.197Z",
+  "origem": "https://elo-social-api-jpbraga.onrender.com",
+  "metodologia": {
+    "usuariosProgramados": [
+      100,
+      500,
+      1000,
+      2000,
+      5000,
+      10000,
+      25000,
+      50000
+    ],
+    "intervaloPorUsuarioMs": 30000,
+    "janelaMs": 60000,
+    "entradaDistribuidaMs": 30000,
+    "timeoutPorChamadaMs": 15000,
+    "acoesPorUsuario": 2,
+    "criterio": "Todos os visitantes completam duas navegações e zero falhas; sem corte por P95 de 2 segundos.",
+    "alcance": "GET de catálogo/perfil da API real. Usuários virtuais permanecem no cenário enquanto leem; não são conexões HTTP continuamente em voo.",
+    "exclusoes": "Não executa frontend/Vercel, navegador completo, recursos do mapa, login ou escrita. Não mede usuários reais com mistura de ações diferente."
+  },
+  "etapas": [
+    {
+      "usuariosVirtuais": 1233,
+      "usuariosQueIniciaram": 1233,
+      "usuariosComDuasNavegacoes": 1233,
+      "picoChamadasEmVoo": 47,
+      "duracaoMs": 60586,
+      "resumo": {
+        "total": 2466,
+        "sucessos": 2466,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 40.7,
+        "sucessosPorSegundo": 40.7,
+        "p50Ms": 298.44,
+        "p95Ms": 819.96,
+        "p99Ms": 1111.53
+      },
+      "status": {
+        "200": 2466
+      },
+      "causas": {},
+      "cache": {
+        "HIT": 2358,
+        "MISS": 23,
+        "COALESCED": 85
+      },
+      "gerador": {
+        "atrasoP95Ms": 32.44,
+        "rssMiB": 98
+      },
+      "concluida": true,
+      "fase": "confirmacao-nova-execucao"
+    },
+    {
+      "usuariosVirtuais": 1233,
+      "usuariosQueIniciaram": 1233,
+      "usuariosComDuasNavegacoes": 1233,
+      "picoChamadasEmVoo": 54,
+      "duracaoMs": 60379,
+      "resumo": {
+        "total": 2466,
+        "sucessos": 2466,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 40.84,
+        "sucessosPorSegundo": 40.84,
+        "p50Ms": 320.55,
+        "p95Ms": 909.51,
+        "p99Ms": 1480.96
+      },
+      "status": {
+        "200": 2466
+      },
+      "causas": {},
+      "cache": {
+        "MISS": 24,
+        "COALESCED": 77,
+        "HIT": 2365
+      },
+      "gerador": {
+        "atrasoP95Ms": 32.44,
+        "rssMiB": 102
+      },
+      "concluida": true,
+      "fase": "confirmacao-nova-execucao"
+    }
+  ],
+  "maiorNivelConcluido": 1233,
+  "meta50000Validada": false,
+  "encerramento": "etapas-concluidas",
+  "confirmacaoDeNivel": 1233,
+  "fim": "2026-11-30T15:03:54.789Z",
+  "recuperacao": [
+    {
+      "caminho": "/api/saude",
+      "status": 200
+    },
+    {
+      "caminho": "/api/ongs?limite=100",
+      "status": 200,
+      "ongs": 4
+    }
+  ]
+}

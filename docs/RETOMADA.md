@@ -1,6 +1,54 @@
 # Retomada do EloSocial
 
+## Escopo confirmado pelo usuário — 23/11/2026
+
+O usuário esclareceu que queria somente publicar o backend no Render. Esse deploy está concluído: a API do Render e `/api/saude` pelo frontend retornaram 200, com origem Render, na conferência após o esclarecimento. Deploy automático do frontend, criação de fork, pausa da API antiga e alterações no envio do Supabase Auth não são pré-requisitos desse pedido. As tentativas auxiliares de pausa foram encerradas; não retomar essas ações sem nova solicitação. Confirmação e recuperação de senha permanecem exclusivamente no Supabase Auth.
+
+## Conclusão da configuração — 23/11/2026
+
+O usuário pediu concluir a configuração. O commit `dc91d6d` foi enviado a `origin/main` com os dois encaminhamentos para Render, o fallback de produção da API, o exemplo de ambiente, o teste de origem e a documentação de publicação. A regressão com o domínio antigo foi reproduzida, e `npm run verificar` passou novamente com 25 testes e os dois builds.
+
+O Render publicou esse commit automaticamente: painel mostrou **Trigger Auto-Deploy** e **Live**, deploy `dep-dc2863nlk1mc73atb690`. Isso supera a incerteza do registro anterior quanto ao serviço existente. Nenhuma nova permissão GitHub foi concedida. A conexão do repositório ao frontend foi tentada pela CLI e recusada; o projeto Vercel segue sem Git conectado. A conta GitHub disponível no navegador é `JPBraga-Dev`; o proprietário do repositório atual é `omanramalho42`. Foi solicitada ao usuário a decisão sobre autorização do proprietário ou fork, sem criar cópia até receber essa decisão.
+
+Os acessos existentes de `admin@demo.org` e `gestor@demo.org`, usando as credenciais já presentes na coleção do Postman sem exibi-las, passaram em login, sessão, painel e logout pelo frontend. O gestor está pendente; os dados desse cadastro foram preservados. O ensaio remoto com fixtures previamente confirmadas passou em 44 verificações HTTP e conferiu a limpeza. O código temporário do ensaio foi removido. Nenhum e-mail foi enviado pelo ensaio.
+
+A configuração de SMTP próprio no Supabase Auth foi consultada e está desativada. O usuário esclareceu que apenas confirmação e recuperação são enviadas pelo Supabase Auth; esse escopo foi preservado, sem criar envio de e-mail no backend. A entrega real permanece sem comprovação por caixa de entrada. A pausa da API antiga foi preparada em um terminal interativo (`68078`), aguardando o titular digitar o nome do projeto; não foi enviada confirmação automatizada. O estado público e as instruções de operação estão em `docs/IMPLANTACAO.md`.
+
+## Migração do backend para Render — 23/11/2026
+
+O usuário confirmou que o destino era a plataforma Render. Criado e publicado o Web Service `elo-social-api-jpbraga` em `https://elo-social-api-jpbraga.onrender.com`, no plano gratuito, workspace da conta em que o usuário entrou. Serviço `srv-dc27porrjlhs73ehp2e0`, deploy inicial `dep-dc27ppbrjlhs73ehp49g`, origem pública `omanramalho42/elo-social`, branch `main`, commit `7ca25c4`. Root Directory `backend`; build `npm ci --include=dev && npm run build`; start `npm run start -- --hostname 0.0.0.0 --port $PORT`; saúde `/api/saude`. Painel confirmou Live.
+
+Após autorização específica do usuário, as três variáveis Supabase do arquivo privado local foram cadastradas no Render, além de `SITE_URL` com o domínio onrender e `FRONTEND_URL` com o site atual. Valores secretos não foram registrados. Banco, políticas e retornos do Supabase foram preservados. O módulo de endereços mantém o fallback antigo; as URLs explícitas do Render têm prioridade.
+
+Atualizados os dois rewrites locais (`frontend/vercel.json` e `vercel.json`) para a API do Render e publicado novamente o frontend pela CLI autenticada como `jpbraga-dev`. Deploy do frontend `dpl_4tNrzu77AnySfcZiL3sfBDzyLvZc`, alias de produção preservado em `https://elo-social-web-jpbraga.vercel.app`. Respostas de `/api/saude`, `/api/ongs`, `/api/auth/me`, `/api/admin/ongs` e `/api/openapi` pelo frontend trouxeram `x-render-origin-server: Render`, confirmando o encaminhamento efetivo. Nenhum commit ou push foi feito nesta etapa; os arquivos alterados permanecem no checkout para versionamento.
+
+Verificação: `npm run verificar` passou com 25 testes, builds dos dois projetos e TypeScript. Execução local por `next start` validou saúde, catálogo, documentação e bloqueios sem sessão. A primeira consulta local de saúde recebeu 503; a consulta direta ao Supabase e a repetição passaram. No Render, as cinco consultas equivalentes e três verificações de origem passaram, usando corpo vazio na recuperação para não enviar e-mail. No frontend publicado, catálogo, documentação e rotas da API passaram. Uma conta temporária previamente confirmada comprovou login pelo navegador, painel, persistência após recarga e bloqueio de acesso à administração. Conta e perfil foram removidos e a ausência foi conferida. E-mails enviados: zero. O catálogo manteve as três instituições preexistentes.
+
+Retirada da API antiga ainda pendente: o comando de pausa do projeto Vercel `elo-social-api-jpbraga` retornou `interactive_confirmation_required`. A CLI exige confirmação manual em terminal pelo titular e informou que ela não pode ser automatizada. O usuário recebeu `npx.cmd vercel project pause elo-social-api-jpbraga --scope jpbraga-dev` e respondeu “faça tudo”; isso não comprova a execução manual. Nenhuma pausa ou exclusão foi declarada concluída. O frontend já usa o Render independentemente dessa pendência.
+
+Capturas em `C:/Users/BragaBook/.codex/visualizations/2026/11/11/01a1cbd5-b6a9-7fb2-b8ac-f228806f019d/migracao-render-20261123/`: configuração sem segredos, publicação Live, painel autenticado de teste e catálogo final. O serviço gratuito pode aguardar a inicialização após inatividade. A conexão por repositório público não deve ser tratada como integração Git com publicação automática sem verificação adicional.
+
+## Ficha técnica e repasse do backend — 18/11/2026
+
+Gerados `docs/ficha-tecnica/EloSocial-Ficha-Tecnica.docx` e a versão PDF correspondente, com quatro páginas sobre identificação técnica, arquitetura, funcionalidades, métodos de segurança e transferência do backend para Randall. A ficha incorpora a atualização do usuário de que o desenvolvimento funcional básico está praticamente concluído e o repasse é a pendência atual. O registro da auditoria de 16/11 permanece como histórico; as correções daqueles achados não foram revalidadas nesta etapa documental.
+
+Conferência da documentação: conteúdo baseado nos arquivos atuais de configuração e código, exportação pelo Word e inspeção visual das quatro páginas. Consultas somente de leitura em 18/11 confirmaram HTTP 200 para `/api/saude` nos domínios do frontend e backend e para `/docs` do backend. A etapa ficou restrita à documentação e a essas consultas, sem testar operações autenticadas ou enviar e-mails. Valores de credenciais não foram incluídos nos arquivos.
+
+## Ambiente Windows: bloqueio do Git — 17/11/2026
+
+Os eventos 3077 de CodeIntegrity confirmaram que o Smart App Control (`VerifiedAndReputableDesktop`) bloqueava DLLs do Git com estado `0xc0e90002`. A mesma política também bloqueava a DLL do Moon Sweepers mostrada pelo usuário. A pedido do usuário, o Smart App Control foi desativado com permissão administrativa; `VerifiedAndReputablePolicyState` passou de 1 para 0 e `CiTool.exe -r` retornou sucesso.
+
+Verificação após a alteração, sem reiniciar: `git --version` retornou `2.56.0.windows.4` e `git status --short --branch` terminou com código 0. Os demais aplicativos não foram reabertos para teste. Esta etapa corrigiu a configuração local do Windows; os testes e builds do EloSocial não foram repetidos.
+
+## Auditoria funcional publicada — 16/11/2026
+
+Relatório detalhado em `docs/AUDITORIA-PRODUCAO-2026-11-16.md`. Ensaios realizados na publicação real, com fixtures descartáveis e zero solicitações de envio de e-mail. A rodada HTTP com fixtures já confirmadas passou em 44 verificações, além de 15 verificações de acesso; interface exercitada até cadastro, aprovação, edição de ONG e criação/edição de projeto, com persistência no perfil público. Limpeza das fixtures concluída e ausência de ONGs/perfis temporários conferida.
+
+Falhas/lacunas confirmadas: aba administrativa ativa esvazia a fila ao ser clicada novamente; parâmetro `cadastro=ong` mantém o painel em confirmação mesmo após aprovação; busca sem acentos falha em nome; recusa não oferece correção/reenvio; operações de exclusão de ONG e desvínculo de gestor existem na API sem ação nas telas. Nenhuma dessas correções foi aplicada ou publicada nesta auditoria. Os detalhes incluem passos de reprodução, arquivos, evidências e limites do ensaio. A entrega de e-mails reais não foi exercitada.
+
 ## Recuperação de senha — pendência no Supabase Auth
+
+Resolvido após o usuário entrar no painel: Site URL salva como `https://elo-social-web-jpbraga.vercel.app`; adicionados os retornos exatos `/redefinir-senha` e `/confirmar-email`, preservando as duas URLs locais. A persistência foi confirmada após recarregar o painel. Verificações com token propositalmente inválido e sem enviar e-mails passaram a retornar os dois caminhos públicos corretos, em vez de localhost. O usuário deve solicitar novo e-mail para validar o fluxo real no mesmo navegador; nenhuma senha foi alterada pelo agente.
 
 O usuário recebeu o e-mail, mas o link terminou em localhost. Diagnóstico sem e-mail, com token explicitamente inválido: `/auth/v1/verify` recebeu `redirect_to=https://elo-social-web-jpbraga.vercel.app/redefinir-senha` e respondeu 303 para `http://localhost:3000/`. Nenhum token real foi usado ou registrado. Corrigir URL Configuration do Supabase: Site URL do frontend atual e Redirect URLs exatas para `/redefinir-senha` e `/confirmar-email`, preservando retornos locais necessários. O painel Supabase exigiu login; nenhuma configuração foi alterada. Após o ajuste, solicitar novo e-mail e validar no mesmo navegador.
 
@@ -140,6 +188,68 @@ npm.cmd run dev:interface
 
 Interface: `http://127.0.0.1:5173`. API: `http://localhost:3000`. Os comandos `.cmd` funcionam também em PowerShell com restrição de execução de scripts `.ps1`. O iniciador `INICIAR-ELOSOCIAL.cmd` agora confere npm e configuração antes de iniciar.
 
+## Revisão administrativa — 23/11/2026
+
+As imagens do usuário mostravam coordenadas vazias, com placeholders de exemplo. O botão bloqueava a aprovação antes de chamar a API, de acordo com a regra de localização obrigatória. A tela agora oferece seleção manual em mapa, mantém campos editáveis com ponto ou vírgula decimal e explica coordenadas ausentes ou fora da região. O centro inicial de Fortaleza não preenche os campos automaticamente. Corrigido também o clique na aba já ativa, que esvaziava a lista sem nova consulta.
+
+Verificações: npm run verificar aprovado com 27 testes, builds e TypeScript. Navegador local com conta administrativa existente: vazio bloqueia, posição válida libera, posição fora da região bloqueia e clique no mapa preenche. Nenhuma ONG foi aprovada/rejeitada nesse ensaio; não se conferiu a localização real dos cadastros mostrados. Detalhes em docs/REVISAO-ADMINISTRATIVA.md. Publicação ainda será conferida após deploy.
+
+## Painel técnico, geocodificação e rótulos públicos — 23/11/2026
+
+Implementados /health e atalho Shift + S fora da digitação, com 39 funcionalidades, 27 operações, deploys, arquitetura, integrações, estrutura do banco e mecanismos de segurança. GET /api/saude/detalhes sonda apenas leitura pública e saúde do Auth, publica metadados permitidos, mantém relatório parcial e não envia e-mails. /api/saude preservado. Vite injeta metadados explícitos de build, sem conteúdo do ambiente privado. O catálogo local permanece acessível se a API falhar; a interface não declara que disponibilidade equivale a todos os fluxos aprovados.
+
+A pedido do usuário, coordenadas passaram a ser buscadas automaticamente pelo endereço cadastrado via rota exclusiva de administrador e Photon/OpenStreetMap, com cache, deduplicação, fila e timeout. A posição sugerida abre no mapa, distingue via e número e não substitui ajuste manual feito durante a consulta. Não há atualização automática do registro nem migração de banco. O cadastro só muda ao aprovar explicitamente. Substituído “Verificação pendente” por “Vínculo institucional não confirmado” no catálogo e mapa; o perfil explica a diferença para status de publicação. Nenhum status existente foi alterado.
+
+Verificações locais: npm run verificar aprovado com 36 testes (29 backend e 7 frontend), OpenAPI válido, builds e TypeScript. Conferência separada confirmou que as operações do catálogo correspondem integralmente ao inventário. Navegador: desktop e 390 px, filtros, 4 rotas DELETE, 9 funções administrativas, Shift + S, preservação da digitação, mensagem de API indisponível com 39 funções acessíveis e preenchimento pelo endereço real da ONG 41. Coordenadas manuais preservadas após retorno da busca. Rota de localização sem sessão retornou 401. Nenhuma aprovação, rejeição, exclusão, cadastro ou envio de e-mail foi executado nesta etapa. Publicação das novas funções ainda será conferida após deploy.
+
+### Publicação conferida — 23/11/2026
+
+Commit 4544bdac5650dda28617a6620eafbbd515b59978 enviado a origin/main; Render passou a informar esse commit em GET /api/saude/detalhes, com HTTP 200, banco e Auth disponíveis e 27 operações. Frontend publicado na Vercel, deploy dpl_BnWJZqrku5fGXv5RFUP7rsQR5vma, em https://elo-social-web-jpbraga.vercel.app. Metadados do build do frontend conferem com o mesmo commit; a consulta pelo frontend trouxe x-render-origin-server: Render.
+
+Produção: logins das contas existentes de teste usados apenas para conferir acesso à geocodificação. Gestor recebeu 403; administrador recebeu 200 e encontrou a via do endereço da ONG 41. Sessões desses ensaios encerradas com escopo local. Nenhum envio de e-mail, aprovação, rejeição, edição ou exclusão foi realizado. Varredura do relatório e bundle publicado confirmou ausência das duas chaves Supabase locais. No navegador público, Shift + S abriu /health, o relatório respondeu e foram conferidas 39 funções e 27 operações. Os quatro cartões públicos exibiram “Vínculo institucional não confirmado”. Isso não afirma que todos os fluxos existentes estejam aprovados.
+
+Evidências em C:/Users/BragaBook/.codex/visualizations/2026/11/11/01a1cbd5-b6a9-7fb2-b8ac-f228806f019d/health-20261123/: health-publicado.jpg, catalogo-publicado.jpg, localizacao-automatica.jpg e consulta-indisponivel.jpg. Arquivos temporários de ensaio removidos e servidores locais abertos nesta tarefa encerrados. Nenhuma mudança em Supabase SMTP, políticas, migrações ou backend Vercel antigo.
+
+## Modo escuro — 23/11/2026
+
+Adicionado botão ao lado do acesso à conta no cabeçalho e também no painel técnico. Alterna claro/escuro, salva apenas a preferência elosocial-tema no navegador, aplica o valor antes de renderizar a interface e sincroniza a mudança entre abas. O tema padrão permanece claro. A troca funciona mesmo quando o armazenamento é bloqueado. Listeners são removidos ao desmontar o componente.
+
+Cores existentes passaram a usar variáveis com os valores claros originais como fallback. O tema escuro cobre cartões, formulários, avisos, painéis, documentação e mapa; os tiles recebem tratamento visual e as logos mantêm fundo claro para preservar a leitura. Controles têm nome acessível em português e funcionamento por teclado. Nas telas pequenas o botão usa somente o ícone com rótulo acessível.
+
+Verificações locais: npm run verificar aprovado com 36 testes existentes, ambos os builds e TypeScript. No navegador, conferidos ativar/desativar pelo clique, teclado Enter, persistência após recarga, catálogo, mapa, formulário de entrada e /health. Conferidas larguras de 320 e 390 pixels, sem transbordamento horizontal da página e com os controles do cabeçalho acessíveis. Catálogo do painel atualizado para 40 funções; API permanece com 27 operações. Sem cadastro, aprovação ou envio de e-mail. Publicação será conferida a seguir.
+
+### Modo escuro publicado
+
+Commit aba8c9c enviado a origin/main e publicado na Vercel, deploy dpl_8sBsEfAf7Bx2Nrs4EhRcFKc68anB. No catálogo público, o botão apareceu junto de Área da ONG e o modo escuro permaneceu após recarregar. Captura em modo-escuro-20261123/modo-escuro-publicado.jpg no diretório de evidências desta sessão. Nenhum endpoint ou credencial de backend mudou.
+
+## Carga isolada, mapa de calor e motivo de recusa — 23/11/2026
+
+Executado npm run testar:carga contra processos próprios em loopback: Next.js de produção e PostgREST/Supabase simulado, com 100 ONGs sintéticas e atraso configurado de 25 ms. Sem alvo externo, credenciais reais, escrita, login ou e-mail. Gerador, API e simulador compartilham máquina com 16 processadores lógicos e 16 GiB. Janela de seis segundos por nível, com drenagem das chamadas. Foram medidas 4.749 chamadas em níveis 1, 10, 50, 100 e 250. Pico sem erro na etapa: 362,03 req/s com 50 clientes HTTP, P95 186,20 ms. Com 250 clientes: P95 4.078,05 ms e 208 falhas de conexão/timeout em 585 chamadas (35,56%); nenhuma resposta HTTP de erro. Parada automática impediu níveis 500 e 1.000. Não representa teste de produção ou de 50 milhões de usuários; gerador e simulador também podem ser gargalos. Processos do ensaio encerrados no finally.
+
+Adicionada aba Desempenho em /health?aba=desempenho. Relê somente o JSON agregado estático, com mapa de calor de P95/erros, detalhes navegáveis por teclado, download e metodologia. Projeção de 50 milhões ou mais é identificada como cálculo, com usuários, chamadas por ciclo e intervalo editáveis; não inicia carga nem calcula servidores necessários. Relatório e docs/TESTE-DE-CARGA.md registram condições e limitações. Painel passou a catalogar 41 funções e mantém 27 operações da API.
+
+Motivo de recusa agora mostra mínimo de 5 caracteres e contador. Conferência no navegador local com conta administrativa existente: “fw” exibiu 2/500 e permaneceu bloqueado; “Dados incompletos” liberou Não aprovar. Campo foi limpo sem envio; nenhuma ONG aprovada/rejeitada. Regra de autorização e validação do backend preservadas.
+
+Verificações: npm run verificar aprovado com 42 testes (29 backend, 10 frontend e 3 de métricas), ambos os builds e TypeScript. Conferidos relatório completo, troca de métrica, seleção por teclado, projeção de 100 milhões com 5 chamadas/10 s = 50 milhões req/s, entrada vazia, layout de 390 px e tema escuro. Ausência temporária do JSON mostrou aviso e zero células; arquivo restaurado e relatório recuperado. Publicação das alterações será conferida em seguida.
+
+### Desempenho e contador publicados
+
+Commit 45c3233 enviado a origin/main e frontend publicado na Vercel: deploy dpl_8WXaXh9ZaQSzhDqHYxoKmnL3NNqZ. Em produção, /diagnosticos/carga.json retornou 200 com os cinco níveis e 4.749 chamadas medidas; o bundle contém a aba, mapa e aviso de mínimo de 5 caracteres na recusa. No navegador público, Shift + S abriu o painel e a aba Desempenho carregou 15 células, maior concorrência ensaiada de 250 e maior vazão sem erro de aproximadamente 362 chamadas/s, explicitamente identificadas como ensaio local com banco simulado. As projeções não são medições.
+
+Evidência: carga-20261123/mapa-calor-publicado.jpg no diretório de visualizações desta sessão. Os servidores locais abertos para a revisão de interface foram encerrados; arquivo de relatório temporariamente renomeado durante o teste de falha foi restaurado. Arquivo AGENTS.md gerado automaticamente pelo Next dev foi removido por ter sido criado apenas nesta execução. Nenhuma ONG ou política foi modificada e nenhum e-mail foi enviado.
+
+## Equipe administrativa e rolagem — 23/11/2026
+
+Adicionado painel Administradores em /admin, com listagem restrita e concessão de papel administrativo por e-mail de conta já confirmada e sem ONG. Novo membro faz o próprio cadastro/confirmacao; nenhum administrador recebe ou define sua senha. GET/POST /api/admin/administradores exigem administrador antes de usar credenciais privilegiadas; POST exige confirmar=true, verifica Auth e usa atualização condicional do papel. Cadastro público segue fixo em gestor. Revogação de escrita de perfis para anon/authenticated e RLS existentes preservados, sem migração. Mensageria e notificações adiadas a pedido do usuário.
+
+Verificações: npm run verificar aprovado com 43 testes, ambos builds e TypeScript. Ensaio integrado no mesmo projeto Supabase com conta descartável: 401 visitante, 403 gestor, 422 sem e-mail confirmado/sem confirmação explícita, tentativa direta de escalada no banco recusada pelo RLS/permissões, promoção 201, acesso administrativo imediato e duplicidade 409. Conta e perfil de ensaio removidos e ausência conferida. Nenhum e-mail enviado; nenhuma conta preexistente promovida. Navegador confirmou painel, lista e botão inicialmente desabilitado. Catálogo técnico atualizado para 43 funções e 29 operações HTTP.
+
+Barra da lista de ONGs ajustada para 6 px em Chromium, sem setas, trilho transparente e cores compatíveis com os dois temas. Computed style no navegador confirmou 6px e setas display:none; rolagem preservada. Publicação será conferida após deploy.
+
+### Publicação da equipe e barra confirmada
+
+Commit 5ed6356 publicado no Render e frontend Vercel dpl_FXSWC4Nsw9MrLXLN6DyaA1ecgNNM. OpenAPI público passou a conter /api/admin/administradores; requisição pelo frontend sem sessão retornou 401. Navegador público confirmou a barra de 6px sem setas. Evidência: equipe-20261123/barra-publicada.jpg no diretório de visualizações desta sessão. Rotinas locais encerradas. A concessão de administrador foi testada apenas na conta temporária e revertida pela remoção; nenhum membro real recebeu novo acesso nesta tarefa.
+
 ## Carga parcial na API publicada — 30/11/2026
 
 O usuário pediu teste real com meta de ao menos 50.000 pessoas simultâneas e nenhum erro. **A meta não foi validada.** A Vercel CLI 66.6.0 confirmou plano Hobby da equipe do frontend; a política oficial consultada exige elegibilidade/liberação prévia para teste de carga, não comprovada nesta sessão. Nenhuma carga foi enviada ao frontend Vercel; apenas três consultas isoladas de disponibilidade, com HTTP 200. A primeira saúde via frontend levou 30.455 ms; a consulta direta seguinte levou 477 ms. O catálogo retornou quatro ONGs. A causa da demora inicial não foi confirmada.
@@ -191,3 +301,13 @@ O cgroup v2 informou quota 15.000 µs/100.000 µs = 0,15 CPU e memória máxima 
 Memória final 138.784.768 bytes (132,36 MiB), OOM e OOM kills zero, sem reinicialização entre snapshots. Na última carga: 62 HIT, sete COALESCED e dois MISS; nenhuma falha de banco ou sobrecarga da fila. Helper público P50 0,01 ms e P95 182,05 ms; chamada completa P95 2.153,28 ms. O trecho externo ao helper inclui Next/filas/escrita/rede; não atribuir todo esse tempo à CPU. Há, porém, comprovação direta de limitação de CPU no Render sob carga, ausente no baseline. Vercel não participou do caminho medido. Esse é um gargalo confirmado, sem alegar causa exclusiva ou teto de pessoas.
 
 Rodada com processo recém-publicado e aquecimento diferente da anterior: resultados de 50 variaram; ambas as evidências foram preservadas. 231 chamadas da carga, todas válidas, sem e-mail/escrita em tabelas de negócio. Não aplicado ajuste especulativo de SQL/permissões/memória nem mudança paga de plano. Para aumentar capacidade, considerar mais compute no Render ou reduzir/desviar CPU por chamada, e medir novamente. A meta de 50.000 pessoas permanece não aprovada. Relatório detalhado em `docs/DIAGNOSTICO-CAPACIDADE-2026-11-30.md`.
+
+## Teste de visitantes virtuais — 30/11/2026
+
+Após o usuário cobrar uma contagem de visitantes, executado cenário de uma navegação pública por visitante a cada 30 segundos, entrada gradual em 30 segundos e duas ações por pessoa virtual numa janela de 60 segundos. Sem corte por P95 de dois segundos; parada por erro real ou timeout de 15 segundos. API no Render/Supabase reais; sem carga Vercel, navegador completo, login ou escrita. Níveis 100, 500 e 1.000 concluíram com zero erros; todos os 1.000 visitantes completaram duas ações, 2.000 HTTP 200, 33,15 req/s, P95 1.061,69 ms, janela de 60,332 s.
+
+A etapa programada para 2.000 falhou antes de entrar integralmente: 1.438 visitantes iniciaram, 1.402 HTTP 200 e 36 HTTP 502; zero pessoas completaram as duas ações antes da parada. P95 13.197,95 ms, pico 564 chamadas em voo, 34,221 s incluindo drenagem. Sem timeouts do gerador; nenhum nível maior executado. Recuperação conferida em saúde e catálogo com HTTP 200 e quatro ONGs. Relatório em docs/TESTE-DE-VISITANTES-2026-11-30.md e agregados visitantes-2026-11-30T14-21-39-461Z.json. O maior nível medido aprovado neste padrão foi 1.000 visitantes virtuais; não é teto exato de pessoas nem garantia prolongada ou validação de 50.000. Nenhuma configuração de hospedagem ou aplicação foi alterada nesta rodada.
+
+### Refinamento do cenário de visitantes
+
+Usuário pediu valor mais preciso. Busca binária com o mesmo cenário de uma navegação/30 s, duas ações por visitante e janela de 60 s: passaram 1.125, 1.187, 1.218, 1.226, 1.230, 1.232 e 1.233. Falharam 2.000, 1.500, 1.250 e 1.234 (17 HTTP 502 nesta última). A confirmação imediata de 1.233 teve duas falhas de transporte em menos de 80 ms, quando só dois visitantes haviam iniciado; causa não determinada e rodada preservada, sem atribuir à escala. Em execução nova, duas rodadas de 1.233 completaram sem erro, totalizando com a rodada da busca três rodadas completas e 7.398 navegações aprovadas. Isso é o maior valor aprovado neste cenário/rodadas, não limite fixo de pessoas ou fronteira determinística de uma pessoa. Recuperação saúde e catálogo 200, quatro ONGs. Evidências visitantes-refino-2026-11-30T14-48-34-441Z.json e visitantes-confirmacao-1233-2026-11-30T15-01-37-197Z.json; relatório atualizado em TESTE-DE-VISITANTES-2026-11-30.md. Sem alterar hospedagem, banco, aplicação ou credenciais.

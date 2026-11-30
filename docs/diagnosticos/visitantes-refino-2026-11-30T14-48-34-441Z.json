@@ -1,0 +1,463 @@
+{
+  "tipo": "visitantes-virtuais-api-publica",
+  "inicio": "2026-11-30T14:48:34.441Z",
+  "origem": "https://elo-social-api-jpbraga.onrender.com",
+  "metodologia": {
+    "usuariosProgramados": [
+      100,
+      500,
+      1000,
+      2000,
+      5000,
+      10000,
+      25000,
+      50000
+    ],
+    "intervaloPorUsuarioMs": 30000,
+    "janelaMs": 60000,
+    "entradaDistribuidaMs": 30000,
+    "timeoutPorChamadaMs": 15000,
+    "acoesPorUsuario": 2,
+    "criterio": "Todos os visitantes completam duas navegações e zero falhas; sem corte por P95 de 2 segundos.",
+    "alcance": "GET de catálogo/perfil da API real. Usuários virtuais permanecem no cenário enquanto leem; não são conexões HTTP continuamente em voo.",
+    "exclusoes": "Não executa frontend/Vercel, navegador completo, recursos do mapa, login ou escrita. Não mede usuários reais com mistura de ações diferente."
+  },
+  "etapas": [
+    {
+      "usuariosVirtuais": 2000,
+      "usuariosQueIniciaram": 1192,
+      "usuariosComDuasNavegacoes": 0,
+      "picoChamadasEmVoo": 732,
+      "duracaoMs": 32874,
+      "resumo": {
+        "total": 1192,
+        "sucessos": 600,
+        "erros": 592,
+        "taxaErro": 0.4966442953020134,
+        "requisicoesPorSegundo": 36.26,
+        "sucessosPorSegundo": 18.25,
+        "p50Ms": 14257.04,
+        "p95Ms": 15010.19,
+        "p99Ms": 15014.75
+      },
+      "status": {
+        "200": 602,
+        "sem-resposta": 590
+      },
+      "causas": {
+        "timeout": 592
+      },
+      "cache": {
+        "HIT": 509,
+        "COALESCED": 86,
+        "MISS": 7,
+        "ausente": 590
+      },
+      "gerador": {
+        "atrasoP95Ms": 31.85,
+        "rssMiB": 118
+      },
+      "concluida": false,
+      "fase": "confirmar-superior"
+    },
+    {
+      "usuariosVirtuais": 1500,
+      "usuariosQueIniciaram": 1178,
+      "usuariosComDuasNavegacoes": 0,
+      "picoChamadasEmVoo": 329,
+      "duracaoMs": 33876,
+      "resumo": {
+        "total": 1178,
+        "sucessos": 1149,
+        "erros": 29,
+        "taxaErro": 0.02461799660441426,
+        "requisicoesPorSegundo": 34.77,
+        "sucessosPorSegundo": 33.92,
+        "p50Ms": 4394.68,
+        "p95Ms": 10000.34,
+        "p99Ms": 10186.73
+      },
+      "status": {
+        "200": 1149,
+        "502": 28,
+        "sem-resposta": 1
+      },
+      "causas": {
+        "http": 28,
+        "timeout": 1
+      },
+      "cache": {
+        "HIT": 1057,
+        "COALESCED": 81,
+        "MISS": 11,
+        "ausente": 29
+      },
+      "gerador": {
+        "atrasoP95Ms": 32.23,
+        "rssMiB": 129
+      },
+      "concluida": false,
+      "fase": "busca"
+    },
+    {
+      "usuariosVirtuais": 1250,
+      "usuariosQueIniciaram": 1116,
+      "usuariosComDuasNavegacoes": 0,
+      "picoChamadasEmVoo": 259,
+      "duracaoMs": 32748,
+      "resumo": {
+        "total": 1116,
+        "sucessos": 1096,
+        "erros": 20,
+        "taxaErro": 0.017921146953405017,
+        "requisicoesPorSegundo": 34.08,
+        "sucessosPorSegundo": 33.47,
+        "p50Ms": 2812.26,
+        "p95Ms": 9007.37,
+        "p99Ms": 9303.29
+      },
+      "status": {
+        "200": 1096,
+        "502": 20
+      },
+      "causas": {
+        "http": 20
+      },
+      "cache": {
+        "COALESCED": 91,
+        "MISS": 13,
+        "HIT": 992,
+        "ausente": 20
+      },
+      "gerador": {
+        "atrasoP95Ms": 32.23,
+        "rssMiB": 139
+      },
+      "concluida": false,
+      "fase": "busca"
+    },
+    {
+      "usuariosVirtuais": 1125,
+      "usuariosQueIniciaram": 1125,
+      "usuariosComDuasNavegacoes": 1125,
+      "picoChamadasEmVoo": 60,
+      "duracaoMs": 60243,
+      "resumo": {
+        "total": 2250,
+        "sucessos": 2250,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 37.35,
+        "sucessosPorSegundo": 37.35,
+        "p50Ms": 280.31,
+        "p95Ms": 1038.14,
+        "p99Ms": 1312.59
+      },
+      "status": {
+        "200": 2250
+      },
+      "causas": {},
+      "cache": {
+        "MISS": 24,
+        "COALESCED": 94,
+        "HIT": 2132
+      },
+      "gerador": {
+        "atrasoP95Ms": 32.39,
+        "rssMiB": 115
+      },
+      "concluida": true,
+      "fase": "busca"
+    },
+    {
+      "usuariosVirtuais": 1187,
+      "usuariosQueIniciaram": 1187,
+      "usuariosComDuasNavegacoes": 1187,
+      "picoChamadasEmVoo": 42,
+      "duracaoMs": 60260,
+      "resumo": {
+        "total": 2374,
+        "sucessos": 2374,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 39.4,
+        "sucessosPorSegundo": 39.4,
+        "p50Ms": 257.03,
+        "p95Ms": 707.86,
+        "p99Ms": 921.61
+      },
+      "status": {
+        "200": 2374
+      },
+      "causas": {},
+      "cache": {
+        "COALESCED": 65,
+        "MISS": 24,
+        "HIT": 2285
+      },
+      "gerador": {
+        "atrasoP95Ms": 32.34,
+        "rssMiB": 115
+      },
+      "concluida": true,
+      "fase": "busca"
+    },
+    {
+      "usuariosVirtuais": 1218,
+      "usuariosQueIniciaram": 1218,
+      "usuariosComDuasNavegacoes": 1218,
+      "picoChamadasEmVoo": 51,
+      "duracaoMs": 60229,
+      "resumo": {
+        "total": 2436,
+        "sucessos": 2436,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 40.45,
+        "sucessosPorSegundo": 40.45,
+        "p50Ms": 264.35,
+        "p95Ms": 860.28,
+        "p99Ms": 1226.64
+      },
+      "status": {
+        "200": 2436
+      },
+      "causas": {},
+      "cache": {
+        "MISS": 24,
+        "COALESCED": 58,
+        "HIT": 2354
+      },
+      "gerador": {
+        "atrasoP95Ms": 32.41,
+        "rssMiB": 115
+      },
+      "concluida": true,
+      "fase": "busca"
+    },
+    {
+      "usuariosVirtuais": 1234,
+      "usuariosQueIniciaram": 1234,
+      "usuariosComDuasNavegacoes": 298,
+      "picoChamadasEmVoo": 235,
+      "duracaoMs": 40913,
+      "resumo": {
+        "total": 1549,
+        "sucessos": 1532,
+        "erros": 17,
+        "taxaErro": 0.010974822466107165,
+        "requisicoesPorSegundo": 37.86,
+        "sucessosPorSegundo": 37.45,
+        "p50Ms": 2509.6,
+        "p95Ms": 7909.31,
+        "p99Ms": 8182.86
+      },
+      "status": {
+        "200": 1532,
+        "502": 17
+      },
+      "causas": {
+        "http": 17
+      },
+      "cache": {
+        "COALESCED": 131,
+        "MISS": 16,
+        "HIT": 1385,
+        "ausente": 17
+      },
+      "gerador": {
+        "atrasoP95Ms": 32.51,
+        "rssMiB": 136
+      },
+      "concluida": false,
+      "fase": "busca"
+    },
+    {
+      "usuariosVirtuais": 1226,
+      "usuariosQueIniciaram": 1226,
+      "usuariosComDuasNavegacoes": 1226,
+      "picoChamadasEmVoo": 61,
+      "duracaoMs": 60224,
+      "resumo": {
+        "total": 2452,
+        "sucessos": 2452,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 40.71,
+        "sucessosPorSegundo": 40.71,
+        "p50Ms": 271.9,
+        "p95Ms": 1015.59,
+        "p99Ms": 1353.14
+      },
+      "status": {
+        "200": 2452
+      },
+      "causas": {},
+      "cache": {
+        "MISS": 24,
+        "HIT": 2330,
+        "COALESCED": 98
+      },
+      "gerador": {
+        "atrasoP95Ms": 32.37,
+        "rssMiB": 119
+      },
+      "concluida": true,
+      "fase": "busca"
+    },
+    {
+      "usuariosVirtuais": 1230,
+      "usuariosQueIniciaram": 1230,
+      "usuariosComDuasNavegacoes": 1230,
+      "picoChamadasEmVoo": 42,
+      "duracaoMs": 60229,
+      "resumo": {
+        "total": 2460,
+        "sucessos": 2460,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 40.84,
+        "sucessosPorSegundo": 40.84,
+        "p50Ms": 251.91,
+        "p95Ms": 651.64,
+        "p99Ms": 897.01
+      },
+      "status": {
+        "200": 2460
+      },
+      "causas": {},
+      "cache": {
+        "MISS": 24,
+        "COALESCED": 78,
+        "HIT": 2358
+      },
+      "gerador": {
+        "atrasoP95Ms": 32.31,
+        "rssMiB": 118
+      },
+      "concluida": true,
+      "fase": "busca"
+    },
+    {
+      "usuariosVirtuais": 1232,
+      "usuariosQueIniciaram": 1232,
+      "usuariosComDuasNavegacoes": 1232,
+      "picoChamadasEmVoo": 37,
+      "duracaoMs": 60419,
+      "resumo": {
+        "total": 2464,
+        "sucessos": 2464,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 40.78,
+        "sucessosPorSegundo": 40.78,
+        "p50Ms": 250.93,
+        "p95Ms": 740.93,
+        "p99Ms": 905.16
+      },
+      "status": {
+        "200": 2464
+      },
+      "causas": {},
+      "cache": {
+        "MISS": 24,
+        "COALESCED": 55,
+        "HIT": 2385
+      },
+      "gerador": {
+        "atrasoP95Ms": 32.26,
+        "rssMiB": 119
+      },
+      "concluida": true,
+      "fase": "busca"
+    },
+    {
+      "usuariosVirtuais": 1233,
+      "usuariosQueIniciaram": 1233,
+      "usuariosComDuasNavegacoes": 1233,
+      "picoChamadasEmVoo": 47,
+      "duracaoMs": 60468,
+      "resumo": {
+        "total": 2466,
+        "sucessos": 2466,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 40.78,
+        "sucessosPorSegundo": 40.78,
+        "p50Ms": 259.26,
+        "p95Ms": 667.37,
+        "p99Ms": 924.51
+      },
+      "status": {
+        "200": 2466
+      },
+      "causas": {},
+      "cache": {
+        "COALESCED": 77,
+        "MISS": 24,
+        "HIT": 2365
+      },
+      "gerador": {
+        "atrasoP95Ms": 32.11,
+        "rssMiB": 120
+      },
+      "concluida": true,
+      "fase": "busca"
+    },
+    {
+      "usuariosVirtuais": 1233,
+      "usuariosQueIniciaram": 2,
+      "usuariosComDuasNavegacoes": 0,
+      "picoChamadasEmVoo": 2,
+      "duracaoMs": 77,
+      "resumo": {
+        "total": 2,
+        "sucessos": 0,
+        "erros": 2,
+        "taxaErro": 1,
+        "requisicoesPorSegundo": 25.99,
+        "sucessosPorSegundo": 0,
+        "p50Ms": 45.31,
+        "p95Ms": 51.8,
+        "p99Ms": 51.8
+      },
+      "status": {
+        "sem-resposta": 2
+      },
+      "causas": {
+        "transporte": 2
+      },
+      "cache": {
+        "ausente": 2
+      },
+      "gerador": {
+        "atrasoP95Ms": 45.19,
+        "rssMiB": 118
+      },
+      "concluida": false,
+      "fase": "confirmacao"
+    }
+  ],
+  "maiorNivelConcluido": 1233,
+  "meta50000Validada": false,
+  "encerramento": "fronteira-variou-na-confirmacao",
+  "refinamento": {
+    "fonteFaixaInicial": "visitantes-2026-11-30T14-21-39-461Z.json",
+    "menor": 1000,
+    "maior": 2000,
+    "criterio": "Busca binária em unidades no mesmo cenário; confirmar limite superior e repetir candidato. Não pressupõe teto permanente ou desempenho determinístico.",
+    "confirmacoes": [
+      {
+        "usuarios": 1233,
+        "completa": false,
+        "erros": 2
+      }
+    ],
+    "fronteiraDaBusca": {
+      "aprovado": 1233,
+      "reprovado": 1234
+    },
+    "repetivel": false
+  },
+  "fim": "2026-11-30T14:59:53.073Z"
+}

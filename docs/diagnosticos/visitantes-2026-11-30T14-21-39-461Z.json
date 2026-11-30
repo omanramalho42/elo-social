@@ -1,0 +1,175 @@
+{
+  "tipo": "visitantes-virtuais-api-publica",
+  "inicio": "2026-11-30T14:21:39.461Z",
+  "origem": "https://elo-social-api-jpbraga.onrender.com",
+  "metodologia": {
+    "usuariosProgramados": [
+      100,
+      500,
+      1000,
+      2000,
+      5000,
+      10000,
+      25000,
+      50000
+    ],
+    "intervaloPorUsuarioMs": 30000,
+    "janelaMs": 60000,
+    "entradaDistribuidaMs": 30000,
+    "timeoutPorChamadaMs": 15000,
+    "acoesPorUsuario": 2,
+    "criterio": "Todos os visitantes completam duas navegações e zero falhas; sem corte por P95 de 2 segundos.",
+    "alcance": "GET de catálogo/perfil da API real. Usuários virtuais permanecem no cenário enquanto leem; não são conexões HTTP continuamente em voo.",
+    "exclusoes": "Não executa frontend/Vercel, navegador completo, recursos do mapa, login ou escrita. Não mede usuários reais com mistura de ações diferente."
+  },
+  "etapas": [
+    {
+      "usuariosVirtuais": 100,
+      "usuariosQueIniciaram": 100,
+      "usuariosComDuasNavegacoes": 100,
+      "picoChamadasEmVoo": 3,
+      "duracaoMs": 60010,
+      "resumo": {
+        "total": 200,
+        "sucessos": 200,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 3.33,
+        "sucessosPorSegundo": 3.33,
+        "p50Ms": 259.1,
+        "p95Ms": 388.11,
+        "p99Ms": 643.47
+      },
+      "status": {
+        "200": 200
+      },
+      "causas": {},
+      "cache": {
+        "HIT": 177,
+        "MISS": 23
+      },
+      "gerador": {
+        "atrasoP95Ms": 32.29,
+        "rssMiB": 59
+      },
+      "concluida": true
+    },
+    {
+      "usuariosVirtuais": 500,
+      "usuariosQueIniciaram": 500,
+      "usuariosComDuasNavegacoes": 500,
+      "picoChamadasEmVoo": 11,
+      "duracaoMs": 60191,
+      "resumo": {
+        "total": 1000,
+        "sucessos": 1000,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 16.61,
+        "sucessosPorSegundo": 16.61,
+        "p50Ms": 248.42,
+        "p95Ms": 408.81,
+        "p99Ms": 600.43
+      },
+      "status": {
+        "200": 1000
+      },
+      "causas": {},
+      "cache": {
+        "HIT": 965,
+        "MISS": 24,
+        "COALESCED": 11
+      },
+      "gerador": {
+        "atrasoP95Ms": 33.01,
+        "rssMiB": 89
+      },
+      "concluida": true
+    },
+    {
+      "usuariosVirtuais": 1000,
+      "usuariosQueIniciaram": 1000,
+      "usuariosComDuasNavegacoes": 1000,
+      "picoChamadasEmVoo": 50,
+      "duracaoMs": 60332,
+      "resumo": {
+        "total": 2000,
+        "sucessos": 2000,
+        "erros": 0,
+        "taxaErro": 0,
+        "requisicoesPorSegundo": 33.15,
+        "sucessosPorSegundo": 33.15,
+        "p50Ms": 262.78,
+        "p95Ms": 1061.69,
+        "p99Ms": 1642.8
+      },
+      "status": {
+        "200": 2000
+      },
+      "causas": {},
+      "cache": {
+        "HIT": 1890,
+        "MISS": 24,
+        "COALESCED": 86
+      },
+      "gerador": {
+        "atrasoP95Ms": 32.52,
+        "rssMiB": 74
+      },
+      "concluida": true
+    },
+    {
+      "usuariosVirtuais": 2000,
+      "usuariosQueIniciaram": 1438,
+      "usuariosComDuasNavegacoes": 0,
+      "picoChamadasEmVoo": 564,
+      "duracaoMs": 34221,
+      "resumo": {
+        "total": 1438,
+        "sucessos": 1402,
+        "erros": 36,
+        "taxaErro": 0.025034770514603615,
+        "requisicoesPorSegundo": 42.02,
+        "sucessosPorSegundo": 40.97,
+        "p50Ms": 6840.21,
+        "p95Ms": 13197.95,
+        "p99Ms": 13489.93
+      },
+      "status": {
+        "200": 1402,
+        "502": 36
+      },
+      "causas": {
+        "http": 36
+      },
+      "cache": {
+        "HIT": 1288,
+        "MISS": 14,
+        "COALESCED": 100,
+        "ausente": 36
+      },
+      "gerador": {
+        "atrasoP95Ms": 32.39,
+        "rssMiB": 103
+      },
+      "concluida": false
+    }
+  ],
+  "maiorNivelConcluido": 1000,
+  "meta50000Validada": false,
+  "encerramento": "falha-timeout-ou-interrupcao",
+  "fim": "2026-11-30T14:25:24.240Z",
+  "recuperacao": [
+    {
+      "caminho": "/api/saude",
+      "status": 200,
+      "ms": 591
+    },
+    {
+      "caminho": "/api/ongs?limite=100",
+      "status": 200,
+      "ms": 364,
+      "ongsPublicas": 4
+    }
+  ]
+}

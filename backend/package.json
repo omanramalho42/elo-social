@@ -2,7 +2,9 @@
   "name": "elosocial-servidor",
   "version": "1.0.0",
   "private": true,
-  "engines": { "node": "22.x" },
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -15,6 +17,7 @@
   "dependencies": {
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.119.0",
+    "amqplib": "2.4.1",
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",

@@ -1,0 +1,590 @@
+{
+  "tipo": "diagnostico-correlacionado",
+  "origem": "https://elo-social-api-jpbraga.onrender.com",
+  "iniciadoEm": "2026-11-30T14:05:44.842Z",
+  "somenteLeituraDados": true,
+  "meta50000Validada": false,
+  "snapshots": [
+    {
+      "rotulo": "baseline-inicio",
+      "coletadoEm": "2026-11-30T14:05:50.135Z",
+      "processo": {
+        "iniciadoEm": "2026-11-30T14:05:00.894Z",
+        "uptimeMs": 49240,
+        "cpuMicros": {
+          "user": 1498515,
+          "system": 224680
+        },
+        "memoria": {
+          "rss": 105877504,
+          "heapTotal": 41586688,
+          "heapUsed": 38404016,
+          "external": 4604871,
+          "arrayBuffers": 754940
+        },
+        "eventLoop": {
+          "inativoMs": 39991.086716,
+          "ativoMs": 6547.18607920035,
+          "utilizacao": 0.14068390780234508
+        }
+      },
+      "container": {
+        "versao": "v2",
+        "cpu": {
+          "limiteCPUs": 0.15,
+          "quotaMicros": 15000,
+          "periodoMicros": 100000,
+          "usoMicros": 3125063,
+          "periodos": 292,
+          "periodosLimitados": 175,
+          "tempoLimitadoMicros": 18528758,
+          "tempoLimitadoLocalMicros": 18528758
+        },
+        "memoria": {
+          "atualBytes": 129892352,
+          "limiteBytes": 536870912,
+          "oom": 0,
+          "oomKills": 0
+        }
+      },
+      "leiturasPublicas": {
+        "hits": 7,
+        "compartilhadas": 0,
+        "consultas": 2,
+        "falhas": 0,
+        "sobrecarga": 0,
+        "somaConsultasMs": 119.31499500000064,
+        "maiorConsultaMs": 61.751821999998356,
+        "entradas": 2,
+        "conteudoUTF8Bytes": 2620,
+        "consultasAtivas": 0
+      }
+    },
+    {
+      "rotulo": "baseline-fim",
+      "coletadoEm": "2026-11-30T14:06:01.038Z",
+      "processo": {
+        "iniciadoEm": "2026-11-30T14:05:00.894Z",
+        "uptimeMs": 60144,
+        "cpuMicros": {
+          "user": 1546759,
+          "system": 229400
+        },
+        "memoria": {
+          "rss": 106270720,
+          "heapTotal": 41062400,
+          "heapUsed": 38561968,
+          "external": 4645832,
+          "arrayBuffers": 795861
+        },
+        "eventLoop": {
+          "inativoMs": 50842.453605,
+          "ativoMs": 6599.102237399595,
+          "utilizacao": 0.11488376560525837
+        }
+      },
+      "container": {
+        "versao": "v2",
+        "cpu": {
+          "limiteCPUs": 0.15,
+          "quotaMicros": 15000,
+          "periodoMicros": 100000,
+          "usoMicros": 3179157,
+          "periodos": 306,
+          "periodosLimitados": 175,
+          "tempoLimitadoMicros": 18528758,
+          "tempoLimitadoLocalMicros": 18528758
+        },
+        "memoria": {
+          "atualBytes": 130854912,
+          "limiteBytes": 536870912,
+          "oom": 0,
+          "oomKills": 0
+        }
+      },
+      "leiturasPublicas": {
+        "hits": 7,
+        "compartilhadas": 0,
+        "consultas": 2,
+        "falhas": 0,
+        "sobrecarga": 0,
+        "somaConsultasMs": 119.31499500000064,
+        "maiorConsultaMs": 61.751821999998356,
+        "entradas": 2,
+        "conteudoUTF8Bytes": 2620,
+        "consultasAtivas": 0
+      }
+    },
+    {
+      "rotulo": "carga-10-inicio",
+      "coletadoEm": "2026-11-30T14:06:01.430Z",
+      "processo": {
+        "iniciadoEm": "2026-11-30T14:05:00.894Z",
+        "uptimeMs": 60535,
+        "cpuMicros": {
+          "user": 1559122,
+          "system": 233238
+        },
+        "memoria": {
+          "rss": 106401792,
+          "heapTotal": 41324544,
+          "heapUsed": 38762536,
+          "external": 4679585,
+          "arrayBuffers": 829614
+        },
+        "eventLoop": {
+          "inativoMs": 51221.00865,
+          "ativoMs": 6612.419713323208,
+          "utilizacao": 0.1143355996774466
+        }
+      },
+      "container": {
+        "versao": "v2",
+        "cpu": {
+          "limiteCPUs": 0.15,
+          "quotaMicros": 15000,
+          "periodoMicros": 100000,
+          "usoMicros": 3195459,
+          "periodos": 309,
+          "periodosLimitados": 175,
+          "tempoLimitadoMicros": 18528758,
+          "tempoLimitadoLocalMicros": 18528758
+        },
+        "memoria": {
+          "atualBytes": 131375104,
+          "limiteBytes": 536870912,
+          "oom": 0,
+          "oomKills": 0
+        }
+      },
+      "leiturasPublicas": {
+        "hits": 7,
+        "compartilhadas": 0,
+        "consultas": 2,
+        "falhas": 0,
+        "sobrecarga": 0,
+        "somaConsultasMs": 119.31499500000064,
+        "maiorConsultaMs": 61.751821999998356,
+        "entradas": 2,
+        "conteudoUTF8Bytes": 2620,
+        "consultasAtivas": 0
+      }
+    },
+    {
+      "rotulo": "carga-10-fim",
+      "coletadoEm": "2026-11-30T14:06:22.272Z",
+      "processo": {
+        "iniciadoEm": "2026-11-30T14:05:00.894Z",
+        "uptimeMs": 81378,
+        "cpuMicros": {
+          "user": 2484276,
+          "system": 295909
+        },
+        "memoria": {
+          "rss": 112078848,
+          "heapTotal": 44433408,
+          "heapUsed": 40033400,
+          "external": 7264982,
+          "arrayBuffers": 3415011
+        },
+        "eventLoop": {
+          "inativoMs": 70254.689584,
+          "ativoMs": 8421.064409034356,
+          "utilizacao": 0.10703506457376848
+        }
+      },
+      "container": {
+        "versao": "v2",
+        "cpu": {
+          "limiteCPUs": 0.15,
+          "quotaMicros": 15000,
+          "periodoMicros": 100000,
+          "usoMicros": 4182985,
+          "periodos": 471,
+          "periodosLimitados": 192,
+          "tempoLimitadoMicros": 20846930,
+          "tempoLimitadoLocalMicros": 20846930
+        },
+        "memoria": {
+          "atualBytes": 137175040,
+          "limiteBytes": 536870912,
+          "oom": 0,
+          "oomKills": 0
+        }
+      },
+      "leiturasPublicas": {
+        "hits": 153,
+        "compartilhadas": 6,
+        "consultas": 10,
+        "falhas": 0,
+        "sobrecarga": 0,
+        "somaConsultasMs": 762.3745540000091,
+        "maiorConsultaMs": 198.38354799999797,
+        "entradas": 2,
+        "conteudoUTF8Bytes": 2620,
+        "consultasAtivas": 0
+      }
+    },
+    {
+      "rotulo": "carga-50-inicio",
+      "coletadoEm": "2026-11-30T14:06:24.617Z",
+      "processo": {
+        "iniciadoEm": "2026-11-30T14:05:00.894Z",
+        "uptimeMs": 83722,
+        "cpuMicros": {
+          "user": 2506455,
+          "system": 298924
+        },
+        "memoria": {
+          "rss": 112340992,
+          "heapTotal": 44957696,
+          "heapUsed": 40278840,
+          "external": 7298734,
+          "arrayBuffers": 3448763
+        },
+        "eventLoop": {
+          "inativoMs": 72576.742792,
+          "ativoMs": 8443.494449268153,
+          "utilizacao": 0.10421463496983452
+        }
+      },
+      "container": {
+        "versao": "v2",
+        "cpu": {
+          "limiteCPUs": 0.15,
+          "quotaMicros": 15000,
+          "periodoMicros": 100000,
+          "usoMicros": 4208621,
+          "periodos": 476,
+          "periodosLimitados": 192,
+          "tempoLimitadoMicros": 20846930,
+          "tempoLimitadoLocalMicros": 20846930
+        },
+        "memoria": {
+          "atualBytes": 137469952,
+          "limiteBytes": 536870912,
+          "oom": 0,
+          "oomKills": 0
+        }
+      },
+      "leiturasPublicas": {
+        "hits": 153,
+        "compartilhadas": 6,
+        "consultas": 10,
+        "falhas": 0,
+        "sobrecarga": 0,
+        "somaConsultasMs": 762.3745540000091,
+        "maiorConsultaMs": 198.38354799999797,
+        "entradas": 2,
+        "conteudoUTF8Bytes": 2620,
+        "consultasAtivas": 0
+      }
+    },
+    {
+      "rotulo": "carga-50-fim",
+      "coletadoEm": "2026-11-30T14:06:28.063Z",
+      "processo": {
+        "iniciadoEm": "2026-11-30T14:05:00.894Z",
+        "uptimeMs": 87168,
+        "cpuMicros": {
+          "user": 2890485,
+          "system": 334005
+        },
+        "memoria": {
+          "rss": 114053120,
+          "heapTotal": 44957696,
+          "heapUsed": 38131032,
+          "external": 5753519,
+          "arrayBuffers": 1906764
+        },
+        "eventLoop": {
+          "inativoMs": 73579.393351,
+          "ativoMs": 10886.856914121454,
+          "utilizacao": 0.12889002270078218
+        }
+      },
+      "container": {
+        "versao": "v2",
+        "cpu": {
+          "limiteCPUs": 0.15,
+          "quotaMicros": 15000,
+          "periodoMicros": 100000,
+          "usoMicros": 4627741,
+          "periodos": 508,
+          "periodosLimitados": 218,
+          "tempoLimitadoMicros": 25096373,
+          "tempoLimitadoLocalMicros": 25096373
+        },
+        "memoria": {
+          "atualBytes": 138784768,
+          "limiteBytes": 536870912,
+          "oom": 0,
+          "oomKills": 0
+        }
+      },
+      "leiturasPublicas": {
+        "hits": 215,
+        "compartilhadas": 13,
+        "consultas": 12,
+        "falhas": 0,
+        "sobrecarga": 0,
+        "somaConsultasMs": 1153.8323560000135,
+        "maiorConsultaMs": 292.5598120000068,
+        "entradas": 2,
+        "conteudoUTF8Bytes": 2620,
+        "consultasAtivas": 0
+      }
+    }
+  ],
+  "etapas": [
+    {
+      "carga": {
+        "clientesHttpProgramados": 10,
+        "picoRequisicoesEmVoo": 10,
+        "janelaProgramadaMs": 20000,
+        "duracaoComDrenagemMs": 20413,
+        "resumo": {
+          "total": 160,
+          "sucessos": 160,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 7.84,
+          "sucessosPorSegundo": 7.84,
+          "p50Ms": 257.65,
+          "p95Ms": 659.19,
+          "p99Ms": 693.34
+        },
+        "statusHttp": {
+          "200": 160
+        },
+        "causas": {},
+        "cache": {
+          "MISS": 8,
+          "HIT": 146,
+          "COALESCED": 6
+        },
+        "tempos": {
+          "trechoAplicacao": {
+            "total": 160,
+            "sucessos": 160,
+            "erros": 0,
+            "taxaErro": 0,
+            "requisicoesPorSegundo": 7.84,
+            "sucessosPorSegundo": 7.84,
+            "p50Ms": 0.01,
+            "p95Ms": 54.43,
+            "p99Ms": 191.22
+          },
+          "foraDoTrechoMedido": {
+            "total": 160,
+            "sucessos": 160,
+            "erros": 0,
+            "taxaErro": 0,
+            "requisicoesPorSegundo": 7.84,
+            "sucessosPorSegundo": 7.84,
+            "p50Ms": 254.17,
+            "p95Ms": 561,
+            "p99Ms": 693.22
+          }
+        },
+        "rotas": [
+          {
+            "caminho": "/api/ongs?limite=100",
+            "total": 107,
+            "sucessos": 107,
+            "erros": 0,
+            "taxaErro": 0,
+            "requisicoesPorSegundo": 5.24,
+            "sucessosPorSegundo": 5.24,
+            "p50Ms": 259.13,
+            "p95Ms": 458.34,
+            "p99Ms": 677.47
+          },
+          {
+            "caminho": "/api/ongs/41",
+            "total": 53,
+            "sucessos": 53,
+            "erros": 0,
+            "taxaErro": 0,
+            "requisicoesPorSegundo": 2.6,
+            "sucessosPorSegundo": 2.6,
+            "p50Ms": 254.18,
+            "p95Ms": 661.94,
+            "p99Ms": 702.03
+          }
+        ],
+        "gerador": {
+          "memoriaLivreMinimaMiB": 7113,
+          "rssMaximoMiB": 61,
+          "atrasoP95Ms": 32.87
+        },
+        "encerramento": "janela-concluida",
+        "criteriosAtendidos": true
+      },
+      "delta": {
+        "segundos": 20.843,
+        "processoCPUMicros": 987825,
+        "processoCPUsMedias": 0.04739360936525452,
+        "percentualQuotaProcesso": 31.595739576836344,
+        "containerUsoMicros": 987526,
+        "periodos": 162,
+        "periodosLimitados": 17,
+        "percentualPeriodosLimitados": 10.493827160493826,
+        "tempoLimitadoMicros": 2318172,
+        "tempoLimitadoLocalMicros": 2318172,
+        "memoriaAtualBytes": 137175040,
+        "memoriaLimiteBytes": 536870912,
+        "processoRSSBytes": 112078848,
+        "cache": {
+          "hits": 146,
+          "compartilhadas": 6,
+          "consultas": 8,
+          "falhas": 0,
+          "sobrecarga": 0,
+          "somaConsultasMs": 643.0595590000084
+        }
+      }
+    },
+    {
+      "carga": {
+        "clientesHttpProgramados": 50,
+        "picoRequisicoesEmVoo": 50,
+        "janelaProgramadaMs": 20000,
+        "duracaoComDrenagemMs": 3043,
+        "resumo": {
+          "total": 71,
+          "sucessos": 71,
+          "erros": 0,
+          "taxaErro": 0,
+          "requisicoesPorSegundo": 23.33,
+          "sucessosPorSegundo": 23.33,
+          "p50Ms": 1253.24,
+          "p95Ms": 2153.28,
+          "p99Ms": 2359.34
+        },
+        "statusHttp": {
+          "200": 71
+        },
+        "causas": {},
+        "cache": {
+          "MISS": 2,
+          "COALESCED": 7,
+          "HIT": 62
+        },
+        "tempos": {
+          "trechoAplicacao": {
+            "total": 71,
+            "sucessos": 71,
+            "erros": 0,
+            "taxaErro": 0,
+            "requisicoesPorSegundo": 23.33,
+            "sucessosPorSegundo": 23.33,
+            "p50Ms": 0.01,
+            "p95Ms": 182.05,
+            "p99Ms": 292.59
+          },
+          "foraDoTrechoMedido": {
+            "total": 71,
+            "sucessos": 71,
+            "erros": 0,
+            "taxaErro": 0,
+            "requisicoesPorSegundo": 23.33,
+            "sucessosPorSegundo": 23.33,
+            "p50Ms": 1253.23,
+            "p95Ms": 2153.27,
+            "p99Ms": 2359.33
+          }
+        },
+        "rotas": [
+          {
+            "caminho": "/api/ongs?limite=100",
+            "total": 47,
+            "sucessos": 47,
+            "erros": 0,
+            "taxaErro": 0,
+            "requisicoesPorSegundo": 15.45,
+            "sucessosPorSegundo": 15.45,
+            "p50Ms": 1254.08,
+            "p95Ms": 2253.92,
+            "p99Ms": 2359.34
+          },
+          {
+            "caminho": "/api/ongs/41",
+            "total": 24,
+            "sucessos": 24,
+            "erros": 0,
+            "taxaErro": 0,
+            "requisicoesPorSegundo": 7.89,
+            "sucessosPorSegundo": 7.89,
+            "p50Ms": 762.9,
+            "p95Ms": 2149.8,
+            "p99Ms": 2153.28
+          }
+        ],
+        "gerador": {
+          "memoriaLivreMinimaMiB": 7111,
+          "rssMaximoMiB": 65,
+          "atrasoP95Ms": 32.9
+        },
+        "encerramento": "latencia-acima-do-criterio",
+        "criteriosAtendidos": false
+      },
+      "delta": {
+        "segundos": 3.446,
+        "processoCPUMicros": 419111,
+        "processoCPUsMedias": 0.12162246082414394,
+        "percentualQuotaProcesso": 81.0816405494293,
+        "containerUsoMicros": 419120,
+        "periodos": 32,
+        "periodosLimitados": 26,
+        "percentualPeriodosLimitados": 81.25,
+        "tempoLimitadoMicros": 4249443,
+        "tempoLimitadoLocalMicros": 4249443,
+        "memoriaAtualBytes": 138784768,
+        "memoriaLimiteBytes": 536870912,
+        "processoRSSBytes": 114053120,
+        "cache": {
+          "hits": 62,
+          "compartilhadas": 7,
+          "consultas": 2,
+          "falhas": 0,
+          "sobrecarga": 0,
+          "somaConsultasMs": 391.45780200000445
+        }
+      }
+    }
+  ],
+  "encerramento": "latencia-acima-do-criterio",
+  "logoutStatus": 200,
+  "limitacoes": [
+    "Métricas do processo e cgroup visível, não de toda a infraestrutura do provedor.",
+    "Server-Timing app mede o helper de leitura/cache; exclui roteamento Next, filas anteriores, escrita da resposta e rede.",
+    "CPU/tempo limitado usam deltas do mesmo processo; o tempo limitado não é percentual de tempo de parede.",
+    "Baseline sem carga desta rotina não exclui tráfego de outras pessoas ou health checks.",
+    "Autenticação para métricas faz consultas normais de sessão/perfil antes de cada snapshot; gera pequeno custo adicional."
+  ],
+  "baseline": {
+    "segundos": 10.904,
+    "processoCPUMicros": 52964,
+    "processoCPUsMedias": 0.004857300073367572,
+    "percentualQuotaProcesso": 3.238200048911714,
+    "containerUsoMicros": 54094,
+    "periodos": 14,
+    "periodosLimitados": 0,
+    "percentualPeriodosLimitados": 0,
+    "tempoLimitadoMicros": 0,
+    "tempoLimitadoLocalMicros": 0,
+    "memoriaAtualBytes": 130854912,
+    "memoriaLimiteBytes": 536870912,
+    "processoRSSBytes": 106270720,
+    "cache": {
+      "hits": 0,
+      "compartilhadas": 0,
+      "consultas": 0,
+      "falhas": 0,
+      "sobrecarga": 0,
+      "somaConsultasMs": 0
+    }
+  },
+  "concluidoEm": "2026-11-30T14:06:27.196Z"
+}

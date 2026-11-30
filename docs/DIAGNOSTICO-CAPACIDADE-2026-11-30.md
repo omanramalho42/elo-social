@@ -2,6 +2,28 @@
 
 O pedido é comprovar a origem da lentidão e aumentar as chamadas quando houver causa corrigível. Não se atribui a causa ao plano de hospedagem apenas pelo nome Free. Nenhum recurso pago foi contratado e nenhuma carga foi dirigida à Vercel.
 
+**A coleta confirmou limitação de CPU no próprio contêiner do Render durante a carga.** A quota visível era 15.000 microssegundos a cada 100.000 microssegundos, isto é, 0,15 CPU. Na janela de 50 clientes houve limitação em 26 dos 32 períodos medidos (81,25%); no baseline foram zero de 14. A RAM ficou em aproximadamente 132,4 MiB de 512 MiB, sem eventos OOM. Isso comprova ação do limitador de CPU naquele ensaio, não uma causa exclusiva de toda latência nem um limite fixo de pessoas.
+
+## Coleta correlacionada em produção
+
+Instrumentação publicada no commit `e72f31729f0e5f474e2812b36e827135aed43292`, confirmado pelo diagnóstico público da API no Render. O teste autenticou somente a conta administrativa já existente para ler métricas; a carga pública permaneceu anônima. [Snapshots e resultados brutos](diagnosticos/capacidade-2026-11-30T14-05-44-842Z.json). Logout local retornou 200; nenhuma credencial ou cookie foi salvo.
+
+| Janela entre snapshots | CPU média do processo | Parcela da quota de 0,15 CPU | Períodos limitados | Leituras ao banco iniciadas | Resultado da carga |
+|---|---:|---:|---:|---:|---|
+| Baseline, 10,904 s | 0,00486 CPU | 3,24% | 0/14 (0%) | 0 | Sem carga gerada pela rotina |
+| 10 clientes, 20,843 s | 0,04739 CPU | 31,60% | 17/162 (10,49%) | 8 | 160 respostas válidas, P95 659,19 ms |
+| 50 clientes, 3,446 s | 0,12162 CPU | 81,08% | 26/32 (81,25%) | 2 | 71 respostas válidas, P95 2.153,28 ms; parada |
+
+As janelas de snapshots incluem o pequeno custo de autenticar/ler a métrica depois da carga. A quota tem períodos curtos: uma rajada pode sofrer limitação mesmo com média abaixo de 100%. Na janela de 50 clientes o contador de tempo limitado aumentou 4.249.443 microssegundos, inclusive no `cpu.stat.local`; esse contador pode agregar filas/threads e não deve ser tratado como 123% de um relógio de parede.
+
+No último snapshot, `memory.current` era 138.784.768 bytes (132,36 MiB) para limite de 536.870.912 bytes (512 MiB); `oom` e `oom_kill` ficaram em zero. O processo não reiniciou entre os snapshots. Os deltas usam uptime do servidor e contadores do mesmo processo; relógios absolutos do cliente/servidor não foram considerados sincronizados.
+
+Das 71 respostas da última janela, 62 foram HIT, sete compartilharam buscas e duas iniciaram consulta. Nenhuma falha de banco/HTTP/contrato ou rejeição por limite de consultas. O P50 do helper público foi 0,01 ms e seu P95 182,05 ms; o P95 da chamada inteira foi 2.153,28 ms. O custo/espera fora desse helper inclui o pipeline do Next, filas anteriores, escrita da resposta e rede. O dado de cgroup comprova que também houve contenção efetiva de CPU; não prova que todos os milissegundos externos ao helper sejam CPU.
+
+Foram 231 chamadas de carga, todas aprovadas, além de aquecimento e snapshots. A janela de 50 foi encerrada por latência após 3,043 s; a de 100 não foi executada. Essa rodada começou logo após uma publicação e teve aquecimento diferente do ensaio anterior que completou 50 clientes. Não se substitui o resultado anterior, não se escolhe a melhor rodada e não se declara capacidade sustentada com base nesta rajada.
+
+**Consequência:** a hipótese de recursos reduzidos do backend deixou de ser apenas suposição: a limitação de CPU do Render foi observada. Aumentar recursos de compute ou reduzir/desviar o trabalho por chamada são os caminhos para crescimento; aumentar o plano da Vercel isoladamente não altera essa quota. Não foi aplicado ajuste especulativo de índice, RLS, memória ou permissões. Uma eventual mudança de infraestrutura/arquitetura precisa de outro ensaio; 50.000 pessoas continuam não comprovadas.
+
 ## Transporte medido
 
 Quatro lotes fixos de 100 GETs públicos no Render, sem retries, com catálogo/perfil e contrato validado. Total: 400 HTTP 200, zero erros. [Agregados](diagnosticos/transporte-2026-11-30T13-52-28-897Z.json).

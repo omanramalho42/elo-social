@@ -2,6 +2,8 @@
 
 Catálogo e perfil público agora reutilizam respostas no processo da API por cinco segundos e compartilham buscas idênticas em andamento. **Na comparação local, 200 GETs passaram de 200 para duas consultas ao banco simulado: redução de 99%.** Isso mede trabalho evitado neste cenário; não comprova 50.000 pessoas ou ganho equivalente em produção.
 
+A melhoria foi publicada no Render e o novo ensaio real completou a etapa de **50 clientes HTTP, 1.076 chamadas sem erros e P95 de 894,08 ms**. O ensaio anterior havia parado nessa etapa com dois 502. Com 100 clientes, todas as 121 chamadas retornaram sucesso, mas P95 de 2.567,70 ms encerrou a etapa antecipadamente. O maior nível que completou a janela dentro dos critérios passou de 25 para 50 clientes neste roteiro curto, sem equivalência com número de pessoas suportadas.
+
 ## Implementação
 
 - Cliente Supabase anônimo reutilizado, sem sessão, cookie, refresh ou chave administrativa. As duas consultas continuam exigindo `status=aprovada` e passam pelas políticas anônimas de RLS.
@@ -49,8 +51,31 @@ node rotinas/comparar-leituras-publicas.mjs depois
 
 Os dois comandos do comparador iniciam e encerram seus próprios processos em loopback e não aceitam destinos externos. Sobrescrevem somente o relatório do rótulo escolhido; não rode `antes` já com o código otimizado se deseja preservar a linha de base. O rótulo `depois` também executa escritas sintéticas no simulador isolado, sem escrever no Supabase real.
 
+## Publicação e novo ensaio real
+
+Commit `9ef1939a7a626e7ba5b8f74622e6f1962ee8399e`, deploy Render `dep-dc6nehi9lscs738nm570`, confirmado **Deploy succeeded | Live** em 30/11/2026 às 10:18:03, America/Fortaleza. Plano e banco preservados. Os arquivos de dependências e demais alterações preexistentes de outras tarefas ficaram fora do commit. O frontend continua usando o rewrite existente, sem novo deploy.
+
+[Consultas de conferência](diagnosticos/publicacao-leituras-publicas-2026-11-30.json) confirmaram catálogo/perfil com `MISS` seguido de `HIT`, quatro ONGs públicas, `HIT` também via frontend, saúde 200, ausência de Set-Cookie e cache HTTP desativado. Três rotas protegidas continuaram 401 sem sessão. No frontend, somente consultas isoladas; nenhuma carga Vercel.
+
+O [novo relatório real](diagnosticos/carga-publicada-2026-11-30T13-18-41-247Z.json) usa a mesma rotina do [ensaio anterior](TESTE-DE-CARGA-PUBLICADA-2026-11-30.md): GETs públicos diretamente no Render, dois catálogos para um perfil, pausa de um segundo após cada resposta, trinta segundos pretendidos por nível, timeout cinco segundos e parada no primeiro erro ou P95 acima de dois segundos. Catálogo com quatro ONGs nos dois ensaios. Não mede navegação completa, usuários autenticados, consultas variadas ou escrita.
+
+| Clientes HTTP | Chamadas depois | Erros depois | P95 antes | P95 depois | Resultado depois |
+|---:|---:|---:|---:|---:|---|
+| 1 | 23 | 0 | 401,62 ms | 348,29 ms | Janela concluída |
+| 5 | 118 | 0 | 761,69 ms | 440,03 ms | Janela concluída |
+| 10 | 240 | 0 | 686,49 ms | 382,25 ms | Janela concluída |
+| 25 | 592 | 0 | 1.099,32 ms | 581,41 ms | Janela concluída |
+| 50 | 1.076 | 0 | 2.579,60 ms* | 894,08 ms | Janela concluída |
+| 100 | 121 | 0 | Não executado | 2.567,70 ms | Parada por latência |
+
+\* Antes, a etapa de 50 terminou com dois 502 após 2,688 segundos. Depois, ela completou 30,181 segundos a 35,65 chamadas/s. São janelas de duração diferente devido à parada automática; não extrapolar sua vazão para estabilidade prolongada.
+
+Novo ensaio: 10:18:41 a 10:21:30, America/Fortaleza; 168,838 segundos no total, **2.170 chamadas de carga e zero erros HTTP/transporte/contrato**. Com 100 clientes, a janela foi encerrada após 2,902 segundos; não é aprovação de estabilidade nesse nível. Níveis 250 a 50.000 não foram executados. A memória RSS do gerador chegou a 100 MiB, com ao menos 8.351 MiB livres e atraso P95 máximo de 33,39 ms. Não foram obtidas séries de uso da CPU/RAM do servidor gratuito; o gargalo restante não foi isolado.
+
+Recuperação: saúde 200/320,87 ms, catálogo 200/306,05 ms, quatro ONGs antes e depois. Nenhum registro real escrito e nenhum e-mail enviado. A revisão posterior também confirmou consistência dos contadores e preservação explícita de `metaValidada: false` no JSON.
+
 ## Limites de capacidade
 
 O ganho se aplica a leituras públicas repetidas. Consultas distintas, logins, operações privadas/escritas, rede e CPU continuam exigindo dimensionamento. Render Free mantém suas limitações de compute, suspensão por inatividade e ausência de escala para várias instâncias. Não houve contratação ou mudança de plano.
 
-O [ensaio anterior em produção](TESTE-DE-CARGA-PUBLICADA-2026-11-30.md) permanece registrado com os dois 502. Publicação e novo ensaio controlado precisam ser conferidos separadamente; o registro correspondente fica em [RETOMADA.md](RETOMADA.md). A meta de 50.000 pessoas continua dependente de cenário completo, ambiente liberado e medição sustentada.
+O ensaio anterior em produção permanece registrado com os dois 502; ele não foi substituído nem reclassificado como aprovado. A meta de 50.000 pessoas continua dependente de cenário completo, ambiente liberado e medição sustentada. A melhora observada neste roteiro não comprova essa meta e não estabelece o limite máximo da aplicação.

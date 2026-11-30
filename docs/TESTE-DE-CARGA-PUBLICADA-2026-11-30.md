@@ -64,3 +64,7 @@ Validação local final: `npm.cmd ci` em backend e frontend; `npm.cmd run verifi
 É necessário resolver a elegibilidade/liberação do caminho Vercel ou disponibilizar outro ambiente autorizado equivalente ao publicado, dimensionar o servidor/banco e os geradores com base em telemetria e orçamento, e executar o cenário completo. A meta deve especificar ações e frequência por pessoa, perfis autenticados e duração sustentada. Por exemplo, 50.000 pessoas com uma chamada a cada 30 segundos representam aproximadamente 1.667 chamadas/s; isso é somente cálculo de demanda, **não carga executada**.
 
 Não foram contratados recursos, mudadas proteções, criadas 50.000 contas ou abertas 50.000 sessões. Não houve commit, push ou deploy nesta tarefa. O suporte a 50.000 pessoas e a ausência de erros permanecem **não aprovados**.
+
+## Atualização após melhoria do backend
+
+Este documento preserva o primeiro ensaio. Em uma etapa posterior, o usuário pediu aumentar a capacidade; foi publicado cache das leituras públicas e executado novo ensaio. Com 50 clientes, 1.076 chamadas completaram a janela sem erro, P95 894,08 ms; com 100, nenhuma falha nas 121 chamadas observadas, mas P95 de 2.567,70 ms interrompeu a etapa após 2,902 s. A meta de 50.000 pessoas continua não validada. Código, validações, publicação e comparação estão em [DESEMPENHO-LEITURAS-PUBLICAS.md](DESEMPENHO-LEITURAS-PUBLICAS.md).
